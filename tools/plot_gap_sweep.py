@@ -47,7 +47,7 @@ def load(sweep_dir):
 
 def style_map(summary, methods):
     """Colour per entity (model name or baseline), learned models first, in fixed order."""
-    models = list(summary["models"])
+    models = [n for n in summary["models"] if any(m in (n + "_direct", n + "_ar", n + "_gc") for m in methods)]
     entities = models + [m for m in methods if m in DEFAULT_BASELINES or (
         m not in summary["learned_methods"] and m != "last_obs")]
     entities = list(dict.fromkeys(entities))

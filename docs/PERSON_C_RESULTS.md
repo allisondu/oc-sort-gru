@@ -112,6 +112,32 @@ plus seeds 0–2 of `occnoise`. Mean IoU, all anchors:
   carried over from the last frame) are within 0.005 of the full-box models.
 - **MLP ≥ GRU** for Mubashir's architecture at every gap, by up to about 0.01.
 
+### Allison's partial-history GRU (the headline tracker's model) across gaps
+
+`gru_runs/evaluations/gap_sweep_val_{noisy,clean}_partial/`: the five
+`gru_runs/seeds_mac/partial/seed{0-4}` checkpoints.
+- They cannot be queried directly across a gap: their `max_trailing_gap` is 0.
+- So they are fed their own predictions frame by frame (`_ar`). No retraining is needed.
+
+Noisy history, mean IoU (± sd over the 5 seeds):
+
+| model | g=0 | g=1 | g=3 | g=10 | g=30 | lost g=3 | lost g=10 |
+|---|---|---|---|---|---|---|---|
+| KF | 0.833 | 0.781 | 0.692 | 0.478 | 0.209 | 2.8% | 23.8% |
+| partial GRU, frame by frame | 0.888 ± 0.000 | 0.840 ± 0.000 | 0.764 ± 0.001 | 0.607 ± 0.001 | 0.415 ± 0.002 | 0.5% | 9.7% |
+| noise GRU, frame by frame | 0.888 | 0.841 | 0.765 | 0.610 | 0.421 | 0.5% | 9.5% |
+| mlpB (gap-conditioned) | 0.885 | 0.828 | 0.749 | 0.607 | 0.413 | 0.6% | 8.7% |
+
+- **It beats the KF at every gap**, in at least 23 of 25 sequences, with every bootstrap
+  CI above 0. The same holds on clean history.
+- **It is practically identical to the noise GRU** (within 0.006 IoU) and very stable
+  across seeds (sd ≤ 0.002).
+- **Choosing between the two ways to predict across a gap:**
+  - Feeding the GRU its own predictions is about 0.01–0.015 IoU ahead of Mubashir's MLP
+    at gaps of 1–3.
+  - The MLP loses slightly fewer people at long gaps: 8.7% vs 9.7% at g=10.
+  - Either is a reasonable choice. The tracker experiment should decide.
+
 ## 2. ID switches: baseline vs GRU tracker runs
 
 `gru_runs/evaluations/idsw_ocsort_vs_k10_s0/` has the full report and 12 example strips
