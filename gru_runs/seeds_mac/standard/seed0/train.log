@@ -1,0 +1,34 @@
+mode standard (min_valid_obs 10, max_trailing_gap 0) | train: 35 sequences, 364 ids, 297599 candidate windows -> 297599 used; feats (297599, 10, 5) targets (297599, 4)
+box noise: none (clean GT histories)
+epoch 0 | eval train (clean) 0.31927 | holdout clean 0.36249
+epoch 1 | train 0.24910 | eval train (clean) 0.23946 | holdout clean 0.26929 | 7.77s | best
+epoch 2 | train 0.23825 | eval train (clean) 0.23693 | holdout clean 0.26539 | 7.55s | best
+epoch 3 | train 0.23641 | eval train (clean) 0.23575 | holdout clean 0.26341 | 7.60s | best
+epoch 4 | train 0.23520 | eval train (clean) 0.23446 | holdout clean 0.26199 | 7.56s | best
+epoch 5 | train 0.23389 | eval train (clean) 0.23300 | holdout clean 0.26034 | 7.60s | best
+epoch 6 | train 0.23258 | eval train (clean) 0.23173 | holdout clean 0.25850 | 7.84s | best
+epoch 7 | train 0.23143 | eval train (clean) 0.23071 | holdout clean 0.25745 | 7.40s | best
+epoch 8 | train 0.23074 | eval train (clean) 0.22986 | holdout clean 0.25646 | 7.57s | best
+epoch 9 | train 0.22986 | eval train (clean) 0.22895 | holdout clean 0.25571 | 7.64s | best
+epoch 10 | train 0.22903 | eval train (clean) 0.22832 | holdout clean 0.25492 | 7.52s | best
+epoch 11 | train 0.22829 | eval train (clean) 0.22748 | holdout clean 0.25402 | 7.60s | best
+epoch 12 | train 0.22743 | eval train (clean) 0.22669 | holdout clean 0.25285 | 7.70s | best
+epoch 13 | train 0.22658 | eval train (clean) 0.22568 | holdout clean 0.25152 | 7.79s | best
+epoch 14 | train 0.22595 | eval train (clean) 0.22530 | holdout clean 0.25118 | 266.28s | best
+epoch 15 | train 0.22549 | eval train (clean) 0.22497 | holdout clean 0.25077 | 7.78s | best
+epoch 16 | train 0.22506 | eval train (clean) 0.22424 | holdout clean 0.24969 | 7.93s | best
+epoch 17 | train 0.22460 | eval train (clean) 0.22380 | holdout clean 0.24973 | 8.20s
+epoch 18 | train 0.22428 | eval train (clean) 0.22350 | holdout clean 0.24879 | 8.37s | best
+epoch 19 | train 0.22385 | eval train (clean) 0.22331 | holdout clean 0.24886 | 7.98s
+epoch 20 | train 0.22359 | eval train (clean) 0.22285 | holdout clean 0.24813 | 7.45s | best
+epoch 21 | train 0.22328 | eval train (clean) 0.22267 | holdout clean 0.24896 | 7.64s
+epoch 22 | train 0.22305 | eval train (clean) 0.22211 | holdout clean 0.24826 | 8.01s
+epoch 23 | train 0.22269 | eval train (clean) 0.22188 | holdout clean 0.24802 | 7.89s | best
+epoch 24 | train 0.22242 | eval train (clean) 0.22177 | holdout clean 0.24788 | 8.40s | best
+epoch 25 | train 0.22216 | eval train (clean) 0.22141 | holdout clean 0.24775 | 7.70s | best
+epoch 26 | train 0.22188 | eval train (clean) 0.22132 | holdout clean 0.24790 | 7.75s
+epoch 27 | train 0.22179 | eval train (clean) 0.22125 | holdout clean 0.24809 | 7.50s
+epoch 28 | train 0.22151 | eval train (clean) 0.22077 | holdout clean 0.24767 | 8.16s | best
+epoch 29 | train 0.22128 | eval train (clean) 0.22084 | holdout clean 0.24794 | 7.64s
+epoch 30 | train 0.22109 | eval train (clean) 0.22049 | holdout clean 0.24780 | 7.89s
+last.pt = epoch 30 | best.pt = epoch 28 (holdout_clean 0.24767) | 563.0s total
