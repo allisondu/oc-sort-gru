@@ -86,6 +86,32 @@ Near-linear motion, by comparison, at g=3: KF 0.793 vs gru_noise 0.835.
    - At g=30 the learned models score 0.38–0.42, around repeating the last box (0.41).
    - The KF falls to 0.21.
 
+### Mubashir's variants (val, noisy history)
+
+`gru_runs/evaluations/gap_sweep_val_noisy_personB_variants/`: every MLP/GRU config at seed 0,
+plus seeds 0–2 of `occnoise`. Mean IoU, all anchors:
+
+| model | g=0 | g=3 | g=10 | g=30 | fraction lost g=10 |
+|---|---|---|---|---|---|
+| KF | 0.833 | 0.692 | 0.478 | 0.209 | 23.8% |
+| MLP clean | 0.849 | 0.662 | 0.206 | 0.000 | 84.7% |
+| MLP occ | 0.850 | 0.716 | 0.590 | 0.398 | 8.9% |
+| MLP occnoise (seeds 0–2) | 0.885 | 0.749–0.752 | 0.607–0.608 | 0.411–0.415 | 8.7–8.8% |
+| MLP center (occnoise, centre only) | 0.880 | 0.754 | 0.605 | 0.411 | 8.8% |
+| GRU clean | 0.849 | 0.670 | 0.364 | 0.028 | 37.1% |
+| GRU occnoise (seeds 0–2) | 0.883 | 0.737–0.741 | 0.599–0.602 | 0.404–0.409 | 8.6–8.7% |
+
+- **Seeds barely matter.** Within each model the three seeds differ by at most 0.005 IoU
+  at every reported gap.
+- **Occlusion training is essential for gap-conditioned models.**
+  - The `clean` checkpoints only ever saw one-frame-ahead targets.
+  - Given longer gaps they fall apart: the clean MLP scores 0.000 IoU at g=30. **Never
+    use them with gaps.**
+  - Adding noise on top of occlusion training is worth about +0.035 at short gaps.
+- **Predicting the box size adds almost nothing.** The centre-only models (box size
+  carried over from the last frame) are within 0.005 of the full-box models.
+- **MLP ≥ GRU** for Mubashir's architecture at every gap, by up to about 0.01.
+
 ## 2. ID switches: baseline vs GRU tracker runs
 
 `gru_runs/evaluations/idsw_ocsort_vs_k10_s0/` has the full report and 12 example strips
