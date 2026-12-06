@@ -18,7 +18,9 @@ loads with torch.load(weights_only=True)):
     format               "oc-sort-gru/motion-checkpoint/v2"
     feature_version      int, must equal features.FEATURE_VERSION
     history_len          int L (convenience copy)
-    model_config         {hidden_size, num_layers, dropout}
+    model_config         {hidden_size, num_layers, dropout} for the GRU (no "arch" key);
+                         {arch: "mlp", hidden_size, num_layers, dropout, history_len}
+                         for the MLP baseline (build_model picks the class)
     state_dict           weights + normalisation buffers
     training_conditions  what the model SAW: {training_mode, history_len,
                          min_valid_obs, require_full_history, max_trailing_gap,
@@ -60,14 +62,10 @@ class GRUCheckpointError(RuntimeError):
     pass
 
 
-class GRUMotionModel(nn.Module):
-    def __init__(self, hidden_size=64, num_layers=1, dropout=0.0):
-        super().__init__()
-        self.config = {"hidden_size": int(hidden_size), "num_layers": int(num_layers),
-                       "dropout": float(dropout)}
-        self.gru = nn.GRU(INPUT_DIM, hidden_size, num_layers=num_layers, batch_first=True,
-                          dropout=dropout if num_layers > 1 else 0.0)
-        self.head = nn.Linear(hidden_size, OUTPUT_DIM)
+class _MotionModelBase(nn.Module):
+    """Shared standardisation buffers and output helpers for all motion-model architectures."""
+
+    def _init_norm(self):
         self.register_buffer("in_mean", torch.zeros(INPUT_DIM - 1))
         self.register_buffer("in_std", torch.ones(INPUT_DIM - 1))
         self.register_buffer("out_mean", torch.zeros(OUTPUT_DIM))
@@ -82,13 +80,11 @@ class GRUMotionModel(nn.Module):
                 raise ValueError("{} must be positive".format(name))
             getattr(self, name).copy_(t)
 
-    def forward(self, feats):
-        """feats (B, L, 5) from features.encode_windows -> standardised output (B, 4)."""
+    def _standardise(self, feats):
+        """(B, L, 5) -> (B, L, 5) with standardised box features; missing slots stay exactly zero."""
         mask = feats[..., 4:5]
         x = (feats[..., :4] - self.in_mean) / self.in_std * mask
-        x = torch.cat([x, mask], dim=-1)
-        _, h = self.gru(x)
-        return self.head(h[-1])
+        return torch.cat([x, mask], dim=-1)
 
     def normalize_targets(self, targets):
         return (targets - self.out_mean) / self.out_std
@@ -100,6 +96,67 @@ class GRUMotionModel(nn.Module):
     def predict(self, feats):
         """Raw-unit outputs (see features.decode_outputs) for (B, L, 5) features."""
         return self.denormalize_outputs(self.forward(feats))
+
+
+class GRUMotionModel(_MotionModelBase):
+    """GRU over the L-slot window -> last hidden state -> Linear(H, 4). Config has no "arch" key
+    (== "gru"), so every checkpoint written before the MLP existed loads unchanged."""
+
+    def __init__(self, hidden_size=64, num_layers=1, dropout=0.0):
+        super().__init__()
+        self.config = {"hidden_size": int(hidden_size), "num_layers": int(num_layers),
+                       "dropout": float(dropout)}
+        self.gru = nn.GRU(INPUT_DIM, hidden_size, num_layers=num_layers, batch_first=True,
+                          dropout=dropout if num_layers > 1 else 0.0)
+        self.head = nn.Linear(hidden_size, OUTPUT_DIM)
+        self._init_norm()
+
+    def forward(self, feats):
+        """feats (B, L, 5) from features.encode_windows -> standardised output (B, 4)."""
+        _, h = self.gru(self._standardise(feats))
+        return self.head(h[-1])
+
+
+class MLPMotionModel(_MotionModelBase):
+    """MLP baseline on the same window: flatten the standardised (L, 5) window (mask channel
+    included, so temporal positions of missing slots are explicit) -> num_layers x
+    [Linear(., H), ReLU] -> Linear(H, 4). Same features, targets, normalisation and checkpoint
+    format as the GRU; only the sequence model differs."""
+
+    def __init__(self, hidden_size=96, num_layers=2, dropout=0.0, history_len=DEFAULT_HISTORY_LEN):
+        super().__init__()
+        self.config = {"arch": "mlp", "hidden_size": int(hidden_size), "num_layers": int(num_layers),
+                       "dropout": float(dropout), "history_len": int(history_len)}
+        layers, d = [], int(history_len) * INPUT_DIM
+        for _ in range(int(num_layers)):
+            layers += [nn.Linear(d, hidden_size), nn.ReLU()]
+            if dropout > 0:
+                layers.append(nn.Dropout(dropout))
+            d = hidden_size
+        self.body = nn.Sequential(*layers)
+        self.head = nn.Linear(d, OUTPUT_DIM)
+        self._init_norm()
+
+    def forward(self, feats):
+        x = self._standardise(feats)
+        if x.shape[1] * x.shape[2] != self.body[0].in_features:
+            raise ValueError("MLP expects history_len {} windows, got {}".format(
+                self.config["history_len"], x.shape[1]))
+        return self.head(self.body(x.reshape(x.shape[0], -1)))
+
+
+ARCHS = ("gru", "mlp")
+
+
+def build_model(model_config):
+    """Instantiate the architecture named by model_config["arch"] (absent == "gru")."""
+    cfg = dict(model_config)
+    arch = cfg.pop("arch", "gru")
+    if arch == "gru":
+        return GRUMotionModel(**cfg)
+    if arch == "mlp":
+        return MLPMotionModel(**cfg)
+    raise GRUCheckpointError("unknown motion-model arch {!r} (known: {})".format(arch, ARCHS))
 
 
 def support_from_training(training_conditions):
@@ -238,7 +295,10 @@ def load_checkpoint(path, map_location="cpu"):
         except ValueError as e:
             raise GRUCheckpointError("{}: invalid inference_support: {}".format(path, e))
 
-    model = GRUMotionModel(**ckpt["model_config"])
+    try:
+        model = build_model(ckpt["model_config"])
+    except TypeError as e:
+        raise GRUCheckpointError("{}: invalid model_config: {}".format(path, e))
     try:
         model.load_state_dict(ckpt["state_dict"], strict=True)
     except Exception as e:

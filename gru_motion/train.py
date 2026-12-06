@@ -73,7 +73,14 @@ from .data import (DANCETRACK_VAL_SEQUENCES, TRAINING_MODES, SamplingSpec, build
                    enumerate_samples, list_sequences, load_sequences, load_split_config, normalization_stats,
                    subsample)
 from .features import FEATURE_VERSION
-from .model import GRUMotionModel, save_checkpoint
+from .model import GRUMotionModel, MLPMotionModel, save_checkpoint
+
+
+def make_model(args):
+    """--arch gru (default, unchanged construction so seeds reproduce earlier runs) or mlp."""
+    if args.arch == "mlp":
+        return MLPMotionModel(args.hidden_size, args.num_layers, args.dropout, history_len=args.history_len)
+    return GRUMotionModel(args.hidden_size, args.num_layers, args.dropout)
 
 
 # Named noise presets. jitter_v1 is a MODELLING ASSUMPTION (no train-split detector
@@ -155,6 +162,8 @@ def main(argv=None):
     ap.add_argument("--val_guard_dir", default="datasets/dancetrack/val",
                     help="refuse to train on any sequence name found here")
     ap.add_argument("--history_len", type=int, default=10)
+    ap.add_argument("--arch", choices=["gru", "mlp"], default="gru",
+                    help="sequence model: GRU (default) or the MLP baseline on the flattened window")
     ap.add_argument("--hidden_size", type=int, default=64)
     ap.add_argument("--num_layers", type=int, default=1)
     ap.add_argument("--dropout", type=float, default=0.0)
@@ -283,7 +292,7 @@ def main(argv=None):
             np.round(in_mean, 4), np.round(in_std, 4), np.round(out_mean, 4), np.round(out_std, 4)))
         print("dry run | split {} | nothing trained or saved".format(split_info))
         return None
-    model = GRUMotionModel(args.hidden_size, args.num_layers, args.dropout)
+    model = make_model(args)
     model.set_normalization(in_mean, in_std, out_mean, out_std)
     model.to(device)
 
@@ -431,7 +440,7 @@ def main(argv=None):
 
     def write(path, state, kind, weights_epoch, status):
         """Save a checkpoint whose weights come from `weights_epoch`."""
-        m = GRUMotionModel(args.hidden_size, args.num_layers, args.dropout)
+        m = make_model(args)
         m.load_state_dict(state)
         hr = history[weights_epoch]
         info = dict(common)
