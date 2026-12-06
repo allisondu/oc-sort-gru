@@ -1,0 +1,28 @@
+{
+  "tracker": "ocsort_motion",
+  "track_thresh": 0.6,
+  "iou_thresh": 0.3,
+  "asso": "iou",
+  "deltat": 3,
+  "inertia": 0.2,
+  "use_byte": false,
+  "min_box_area": 100,
+  "motion_checkpoint": "ckpts/motion/mlp_occ_s0.pt",
+  "motion_cfg": {
+    "arch": "mlp",
+    "mode": "box",
+    "K": 10,
+    "hidden": null,
+    "seed": 0,
+    "occ_p": 0.5,
+    "max_gap": 30,
+    "drop_p": 0.1,
+    "trunc_p": 0.2,
+    "min_obs": 2,
+    "noise": 0.0,
+    "epochs": 10
+  },
+  "motion_sha256": "2cf45409f02f793d56abd3aa577b0fa164a7ee39393c043172bfb521801021f1",
+  "motion_min_obs": 2,
+  "motion_max_gap": null
+}

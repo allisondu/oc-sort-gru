@@ -1,0 +1,28 @@
+{
+  "tracker": "ocsort_motion",
+  "track_thresh": 0.6,
+  "iou_thresh": 0.3,
+  "asso": "iou",
+  "deltat": 3,
+  "inertia": 0.2,
+  "use_byte": false,
+  "min_box_area": 100,
+  "motion_checkpoint": "ckpts/motion/gru_center_s2.pt",
+  "motion_cfg": {
+    "arch": "gru",
+    "mode": "center",
+    "K": 10,
+    "hidden": null,
+    "seed": 2,
+    "occ_p": 0.5,
+    "max_gap": 30,
+    "drop_p": 0.1,
+    "trunc_p": 0.2,
+    "min_obs": 2,
+    "noise": 0.03,
+    "epochs": 10
+  },
+  "motion_sha256": "e4810b0e745065b6bf857c7454a7fced1d0aa864166e0983e4d3424fafed4a99",
+  "motion_min_obs": 2,
+  "motion_max_gap": null
+}
