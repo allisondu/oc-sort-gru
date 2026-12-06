@@ -55,3 +55,5 @@ The p-value is a two-sided one-sample t-test of the per-seed HOTA against 51.54.
   - `tracker_config.json`: tracker settings, checkpoint config and SHA-256.
 - `11_motion_models_tracking.png`: HOTA, IDF1 and IDSW, one dot per seed.
 - `12_motion_models_gap_ablation.png`: gap prediction on vs off.
+
+The raw tracker outputs for the same 36 runs (per-frame boxes and track IDs, MOT format) are attached to the GitHub release [`motion-models-tracker-outputs-2026-12-06`](https://github.com/allisondu/oc-sort-gru/releases/tag/motion-models-tracker-outputs-2026-12-06) as `motion_models_tracker_outputs.zip` (86 MB).
