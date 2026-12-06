@@ -1,0 +1,1590 @@
+{
+  "last": {
+    "tag": "standard v1, split v2, seed 4, Mac CPU",
+    "num_train_windows": 297599,
+    "num_candidate_windows": 297599,
+    "train_sequences": [
+      "dancetrack0001",
+      "dancetrack0002",
+      "dancetrack0006",
+      "dancetrack0008",
+      "dancetrack0012",
+      "dancetrack0015",
+      "dancetrack0016",
+      "dancetrack0020",
+      "dancetrack0023",
+      "dancetrack0024",
+      "dancetrack0029",
+      "dancetrack0032",
+      "dancetrack0033",
+      "dancetrack0037",
+      "dancetrack0039",
+      "dancetrack0044",
+      "dancetrack0045",
+      "dancetrack0049",
+      "dancetrack0051",
+      "dancetrack0052",
+      "dancetrack0053",
+      "dancetrack0057",
+      "dancetrack0061",
+      "dancetrack0062",
+      "dancetrack0068",
+      "dancetrack0069",
+      "dancetrack0072",
+      "dancetrack0074",
+      "dancetrack0075",
+      "dancetrack0080",
+      "dancetrack0083",
+      "dancetrack0086",
+      "dancetrack0087",
+      "dancetrack0096",
+      "dancetrack0099"
+    ],
+    "holdout_sequences": [
+      "dancetrack0027",
+      "dancetrack0055",
+      "dancetrack0066",
+      "dancetrack0082",
+      "dancetrack0098"
+    ],
+    "sequence_stats": [
+      {
+        "rows": 4912,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 7,
+        "boxes": 4912,
+        "sequence": "dancetrack0001",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 9257,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 8,
+        "boxes": 9257,
+        "sequence": "dancetrack0002",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 10559,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 9,
+        "boxes": 10559,
+        "sequence": "dancetrack0006",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 6850,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 8,
+        "boxes": 6850,
+        "sequence": "dancetrack0008",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 13032,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 12,
+        "boxes": 13032,
+        "sequence": "dancetrack0012",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 10720,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 9,
+        "boxes": 10720,
+        "sequence": "dancetrack0015",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 12613,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 6,
+        "boxes": 12613,
+        "sequence": "dancetrack0016",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 20174,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 40,
+        "boxes": 20174,
+        "sequence": "dancetrack0020",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 13025,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 9,
+        "boxes": 13025,
+        "sequence": "dancetrack0023",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 4512,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 6,
+        "boxes": 4512,
+        "sequence": "dancetrack0024",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 7886,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 7,
+        "boxes": 7886,
+        "sequence": "dancetrack0029",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 3360,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 6,
+        "boxes": 3360,
+        "sequence": "dancetrack0032",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 6237,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 8,
+        "boxes": 6237,
+        "sequence": "dancetrack0033",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 8305,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 7,
+        "boxes": 8305,
+        "sequence": "dancetrack0037",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 6092,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 5,
+        "boxes": 6092,
+        "sequence": "dancetrack0039",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 13389,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 13,
+        "boxes": 13389,
+        "sequence": "dancetrack0044",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 15830,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 14,
+        "boxes": 15830,
+        "sequence": "dancetrack0045",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 9502,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 8,
+        "boxes": 9502,
+        "sequence": "dancetrack0049",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 10808,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 9,
+        "boxes": 10808,
+        "sequence": "dancetrack0051",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 4462,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 4,
+        "boxes": 4462,
+        "sequence": "dancetrack0052",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 5954,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 5,
+        "boxes": 5954,
+        "sequence": "dancetrack0053",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 3004,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 6,
+        "boxes": 3004,
+        "sequence": "dancetrack0057",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 6015,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 5,
+        "boxes": 6015,
+        "sequence": "dancetrack0061",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 6227,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 6,
+        "boxes": 6227,
+        "sequence": "dancetrack0062",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 6002,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 5,
+        "boxes": 6002,
+        "sequence": "dancetrack0068",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 8259,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 6,
+        "boxes": 8259,
+        "sequence": "dancetrack0069",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 5905,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 5,
+        "boxes": 5905,
+        "sequence": "dancetrack0072",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 5304,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 5,
+        "boxes": 5304,
+        "sequence": "dancetrack0074",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 5442,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 7,
+        "boxes": 5442,
+        "sequence": "dancetrack0075",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 12040,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 16,
+        "boxes": 12040,
+        "sequence": "dancetrack0080",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 14994,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 25,
+        "boxes": 14994,
+        "sequence": "dancetrack0083",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "988"
+      },
+      {
+        "rows": 9496,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 16,
+        "boxes": 9496,
+        "sequence": "dancetrack0086",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 10699,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 11,
+        "boxes": 10699,
+        "sequence": "dancetrack0087",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 15787,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 40,
+        "boxes": 15787,
+        "sequence": "dancetrack0096",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 6206,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 11,
+        "boxes": 6206,
+        "sequence": "dancetrack0099",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      }
+    ],
+    "data_root": "/Users/allisondu/oc-sort-gru/datasets_gru/dancetrack_gt",
+    "sampling": {
+      "mode": "standard",
+      "history_len": 10,
+      "min_valid_obs": 10,
+      "max_trailing_gap": 0,
+      "require_full_history": true
+    },
+    "augmentation": null,
+    "gap_sampling": null,
+    "split": {
+      "path": "/Users/allisondu/oc-sort-gru/configs/gru/dancetrack_split_v2.json",
+      "sha256": "e6c9e1d564ffd06d039ebf603b3c7fea840d3d9ce7db900d8de1aab71034e57f",
+      "split_id": "dancetrack-train-gru-holdout-v2",
+      "split_version": 2,
+      "seed": 0
+    },
+    "num_holdout_windows": 34048,
+    "feature_version": 1,
+    "normalization": {
+      "in_mean": [
+        0.00033384686949010703,
+        -0.00416182441545181,
+        -0.00037303112747427106,
+        -0.000355157833218222
+      ],
+      "in_std": [
+        0.1299653836524012,
+        0.08833820525102476,
+        0.23233238701669864,
+        0.12578684799539
+      ],
+      "out_mean": [
+        -0.00012936238245080318,
+        -0.00015767289653115412,
+        -0.00015430223333700807,
+        1.4442875389809177e-05
+      ],
+      "out_std": [
+        0.03253472343535847,
+        0.023169741065852456,
+        0.09296044865392229,
+        0.039763505467825956
+      ],
+      "computed_on": "CLEAN training windows only (valid, non-reference slots)"
+    },
+    "config": {
+      "data_root": "datasets_gru/dancetrack_gt",
+      "split_config": "configs/gru/dancetrack_split_v2.json",
+      "training_mode": "standard",
+      "min_valid_obs": null,
+      "max_trailing_gap": 0,
+      "split": "train",
+      "seqs": null,
+      "max_seqs": null,
+      "max_windows": null,
+      "holdout_seqs": [],
+      "val_guard_dir": "datasets/dancetrack/val",
+      "history_len": 10,
+      "hidden_size": 64,
+      "num_layers": 1,
+      "dropout": 0.0,
+      "epochs": 30,
+      "batch_size": 512,
+      "lr": 0.001,
+      "smooth_l1_beta": 1.0,
+      "seed": 4,
+      "device": "cpu",
+      "out_dir": "gru_runs/seeds_mac/standard/seed4",
+      "tag": "standard v1, split v2, seed 4, Mac CPU",
+      "allow_no_holdout": false,
+      "early_stop_patience": 0,
+      "box_noise": "none",
+      "noise_center_x_std": null,
+      "noise_center_y_std": null,
+      "noise_log_w_std": null,
+      "noise_log_h_std": null,
+      "noise_apply_prob": null,
+      "noise_clip_sigma": null,
+      "train_noise_seed": null,
+      "holdout_noise_seed": 542,
+      "selection_metric": "auto",
+      "dry_run": false
+    },
+    "seed": 4,
+    "device": "cpu",
+    "git_commit": "bf27b738f4927014b4b99f017bc6a122a4e41c32",
+    "torch_version": "2.14.1",
+    "early_stopped": false,
+    "epochs": 30,
+    "epochs_completed": 30,
+    "checkpoint": {
+      "kind": "last",
+      "weights_epoch": 30,
+      "holdout_loss": 0.24714927431336023,
+      "holdout_noisy_loss": null,
+      "selection_metric": "holdout_clean",
+      "selection_loss": 0.24714927431336023,
+      "status": "final",
+      "selection": null
+    },
+    "loss_history": [
+      {
+        "epoch": 0,
+        "eval_train_loss": 0.3174005299825121,
+        "holdout_loss": 0.3614251237166555,
+        "holdout_noisy_loss": null
+      },
+      {
+        "epoch": 1,
+        "train_loss": 0.24925810736171977,
+        "eval_train_loss": 0.23973823637014097,
+        "holdout_loss": 0.2696516460045836,
+        "holdout_noisy_loss": null,
+        "seconds": 6.9974000453948975
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.23861847656596566,
+        "eval_train_loss": 0.23762302823542414,
+        "holdout_loss": 0.2665050791618519,
+        "holdout_noisy_loss": null,
+        "seconds": 7.135679006576538
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.23669726793299017,
+        "eval_train_loss": 0.23594807220237793,
+        "holdout_loss": 0.2643202095103443,
+        "holdout_noisy_loss": null,
+        "seconds": 7.1514739990234375
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.2353235296777024,
+        "eval_train_loss": 0.2345291276183645,
+        "holdout_loss": 0.2626071890493981,
+        "holdout_noisy_loss": null,
+        "seconds": 6.858136892318726
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.2340724814644794,
+        "eval_train_loss": 0.23304333454706197,
+        "holdout_loss": 0.2610122131225758,
+        "holdout_noisy_loss": null,
+        "seconds": 6.801642179489136
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.23292751822787053,
+        "eval_train_loss": 0.23213731618856379,
+        "holdout_loss": 0.259546538940946,
+        "holdout_noisy_loss": null,
+        "seconds": 6.859020233154297
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.23189290546367258,
+        "eval_train_loss": 0.23104990908339929,
+        "holdout_loss": 0.25827490655999435,
+        "holdout_noisy_loss": null,
+        "seconds": 6.843344211578369
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.23091482790987106,
+        "eval_train_loss": 0.23012912902742816,
+        "holdout_loss": 0.2573080936768897,
+        "holdout_noisy_loss": null,
+        "seconds": 7.861737966537476
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.23021231215331972,
+        "eval_train_loss": 0.22944081053338816,
+        "holdout_loss": 0.25639254571799946,
+        "holdout_noisy_loss": null,
+        "seconds": 6.86567497253418
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.22930692602269018,
+        "eval_train_loss": 0.22861034486665835,
+        "holdout_loss": 0.2552096229746826,
+        "holdout_noisy_loss": null,
+        "seconds": 6.88614296913147
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.22857885608046324,
+        "eval_train_loss": 0.228098984313013,
+        "holdout_loss": 0.25459664342994975,
+        "holdout_noisy_loss": null,
+        "seconds": 6.908345937728882
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.22785878601352783,
+        "eval_train_loss": 0.22685067335178666,
+        "holdout_loss": 0.2532676184984078,
+        "holdout_noisy_loss": null,
+        "seconds": 7.032076835632324
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.22709543762338122,
+        "eval_train_loss": 0.22620124264812666,
+        "holdout_loss": 0.25265542815502423,
+        "holdout_noisy_loss": null,
+        "seconds": 6.906257152557373
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.22634362178467393,
+        "eval_train_loss": 0.22565660756795297,
+        "holdout_loss": 0.2518005026014228,
+        "holdout_noisy_loss": null,
+        "seconds": 7.184941053390503
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.2258113320801676,
+        "eval_train_loss": 0.22538930109050895,
+        "holdout_loss": 0.2509755165057075,
+        "holdout_noisy_loss": null,
+        "seconds": 6.725914001464844
+      },
+      {
+        "epoch": 16,
+        "train_loss": 0.22522327037611367,
+        "eval_train_loss": 0.22463907723511756,
+        "holdout_loss": 0.2507428078723133,
+        "holdout_noisy_loss": null,
+        "seconds": 6.688571929931641
+      },
+      {
+        "epoch": 17,
+        "train_loss": 0.22485826899300737,
+        "eval_train_loss": 0.22412237772809032,
+        "holdout_loss": 0.2492573216445464,
+        "holdout_noisy_loss": null,
+        "seconds": 6.704671144485474
+      },
+      {
+        "epoch": 18,
+        "train_loss": 0.22443393955832905,
+        "eval_train_loss": 0.2237236396190913,
+        "holdout_loss": 0.24949691259771362,
+        "holdout_noisy_loss": null,
+        "seconds": 6.596195697784424
+      },
+      {
+        "epoch": 19,
+        "train_loss": 0.22399395732433117,
+        "eval_train_loss": 0.22328062626208658,
+        "holdout_loss": 0.2491225658502794,
+        "holdout_noisy_loss": null,
+        "seconds": 6.476596832275391
+      },
+      {
+        "epoch": 20,
+        "train_loss": 0.22361258307273446,
+        "eval_train_loss": 0.22289737895240716,
+        "holdout_loss": 0.24864968366192697,
+        "holdout_noisy_loss": null,
+        "seconds": 6.493314981460571
+      },
+      {
+        "epoch": 21,
+        "train_loss": 0.22329954418939413,
+        "eval_train_loss": 0.22257342331239588,
+        "holdout_loss": 0.24848747208602445,
+        "holdout_noisy_loss": null,
+        "seconds": 6.45409893989563
+      },
+      {
+        "epoch": 22,
+        "train_loss": 0.22299384433276875,
+        "eval_train_loss": 0.22242899890135037,
+        "holdout_loss": 0.2483712739514229,
+        "holdout_noisy_loss": null,
+        "seconds": 6.469583034515381
+      },
+      {
+        "epoch": 23,
+        "train_loss": 0.22276287111117668,
+        "eval_train_loss": 0.22196861938432672,
+        "holdout_loss": 0.24809233765853078,
+        "holdout_noisy_loss": null,
+        "seconds": 6.439363956451416
+      },
+      {
+        "epoch": 24,
+        "train_loss": 0.22250155984228828,
+        "eval_train_loss": 0.22183467722233427,
+        "holdout_loss": 0.24788160790178113,
+        "holdout_noisy_loss": null,
+        "seconds": 6.467249155044556
+      },
+      {
+        "epoch": 25,
+        "train_loss": 0.22227814801267742,
+        "eval_train_loss": 0.22146508442128973,
+        "holdout_loss": 0.24811859955464988,
+        "holdout_noisy_loss": null,
+        "seconds": 6.4774839878082275
+      },
+      {
+        "epoch": 26,
+        "train_loss": 0.22194203724156542,
+        "eval_train_loss": 0.2212740596349148,
+        "holdout_loss": 0.2479066293042405,
+        "holdout_noisy_loss": null,
+        "seconds": 6.448946952819824
+      },
+      {
+        "epoch": 27,
+        "train_loss": 0.22173192367418526,
+        "eval_train_loss": 0.22119307057109305,
+        "holdout_loss": 0.24818282154269686,
+        "holdout_noisy_loss": null,
+        "seconds": 6.399220943450928
+      },
+      {
+        "epoch": 28,
+        "train_loss": 0.22160552631538757,
+        "eval_train_loss": 0.22065021322785522,
+        "holdout_loss": 0.247636954587205,
+        "holdout_noisy_loss": null,
+        "seconds": 6.429288864135742
+      },
+      {
+        "epoch": 29,
+        "train_loss": 0.22132244770162293,
+        "eval_train_loss": 0.220619775020311,
+        "holdout_loss": 0.24798792645447237,
+        "holdout_noisy_loss": null,
+        "seconds": 6.503745079040527
+      },
+      {
+        "epoch": 30,
+        "train_loss": 0.22117699083593703,
+        "eval_train_loss": 0.2202474383967473,
+        "holdout_loss": 0.24714927431336023,
+        "holdout_noisy_loss": null,
+        "seconds": 6.447280168533325
+      }
+    ],
+    "param_delta_l2": 31.33832160294351,
+    "elapsed_seconds": 275.03101325035095,
+    "created": "2026-12-06T12:37:26"
+  },
+  "best": {
+    "tag": "standard v1, split v2, seed 4, Mac CPU",
+    "num_train_windows": 297599,
+    "num_candidate_windows": 297599,
+    "train_sequences": [
+      "dancetrack0001",
+      "dancetrack0002",
+      "dancetrack0006",
+      "dancetrack0008",
+      "dancetrack0012",
+      "dancetrack0015",
+      "dancetrack0016",
+      "dancetrack0020",
+      "dancetrack0023",
+      "dancetrack0024",
+      "dancetrack0029",
+      "dancetrack0032",
+      "dancetrack0033",
+      "dancetrack0037",
+      "dancetrack0039",
+      "dancetrack0044",
+      "dancetrack0045",
+      "dancetrack0049",
+      "dancetrack0051",
+      "dancetrack0052",
+      "dancetrack0053",
+      "dancetrack0057",
+      "dancetrack0061",
+      "dancetrack0062",
+      "dancetrack0068",
+      "dancetrack0069",
+      "dancetrack0072",
+      "dancetrack0074",
+      "dancetrack0075",
+      "dancetrack0080",
+      "dancetrack0083",
+      "dancetrack0086",
+      "dancetrack0087",
+      "dancetrack0096",
+      "dancetrack0099"
+    ],
+    "holdout_sequences": [
+      "dancetrack0027",
+      "dancetrack0055",
+      "dancetrack0066",
+      "dancetrack0082",
+      "dancetrack0098"
+    ],
+    "sequence_stats": [
+      {
+        "rows": 4912,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 7,
+        "boxes": 4912,
+        "sequence": "dancetrack0001",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 9257,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 8,
+        "boxes": 9257,
+        "sequence": "dancetrack0002",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 10559,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 9,
+        "boxes": 10559,
+        "sequence": "dancetrack0006",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 6850,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 8,
+        "boxes": 6850,
+        "sequence": "dancetrack0008",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 13032,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 12,
+        "boxes": 13032,
+        "sequence": "dancetrack0012",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 10720,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 9,
+        "boxes": 10720,
+        "sequence": "dancetrack0015",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 12613,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 6,
+        "boxes": 12613,
+        "sequence": "dancetrack0016",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 20174,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 40,
+        "boxes": 20174,
+        "sequence": "dancetrack0020",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 13025,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 9,
+        "boxes": 13025,
+        "sequence": "dancetrack0023",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 4512,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 6,
+        "boxes": 4512,
+        "sequence": "dancetrack0024",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 7886,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 7,
+        "boxes": 7886,
+        "sequence": "dancetrack0029",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 3360,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 6,
+        "boxes": 3360,
+        "sequence": "dancetrack0032",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 6237,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 8,
+        "boxes": 6237,
+        "sequence": "dancetrack0033",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 8305,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 7,
+        "boxes": 8305,
+        "sequence": "dancetrack0037",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 6092,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 5,
+        "boxes": 6092,
+        "sequence": "dancetrack0039",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 13389,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 13,
+        "boxes": 13389,
+        "sequence": "dancetrack0044",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 15830,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 14,
+        "boxes": 15830,
+        "sequence": "dancetrack0045",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 9502,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 8,
+        "boxes": 9502,
+        "sequence": "dancetrack0049",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 10808,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 9,
+        "boxes": 10808,
+        "sequence": "dancetrack0051",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 4462,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 4,
+        "boxes": 4462,
+        "sequence": "dancetrack0052",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 5954,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 5,
+        "boxes": 5954,
+        "sequence": "dancetrack0053",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 3004,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 6,
+        "boxes": 3004,
+        "sequence": "dancetrack0057",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 6015,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 5,
+        "boxes": 6015,
+        "sequence": "dancetrack0061",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 6227,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 6,
+        "boxes": 6227,
+        "sequence": "dancetrack0062",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 6002,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 5,
+        "boxes": 6002,
+        "sequence": "dancetrack0068",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 8259,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 6,
+        "boxes": 8259,
+        "sequence": "dancetrack0069",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 5905,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 5,
+        "boxes": 5905,
+        "sequence": "dancetrack0072",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 5304,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 5,
+        "boxes": 5304,
+        "sequence": "dancetrack0074",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 5442,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 7,
+        "boxes": 5442,
+        "sequence": "dancetrack0075",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 12040,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 16,
+        "boxes": 12040,
+        "sequence": "dancetrack0080",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 14994,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 25,
+        "boxes": 14994,
+        "sequence": "dancetrack0083",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "988"
+      },
+      {
+        "rows": 9496,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 16,
+        "boxes": 9496,
+        "sequence": "dancetrack0086",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 10699,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 11,
+        "boxes": 10699,
+        "sequence": "dancetrack0087",
+        "frame_rate": "20",
+        "im_w": "1280",
+        "im_h": "720"
+      },
+      {
+        "rows": 15787,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 40,
+        "boxes": 15787,
+        "sequence": "dancetrack0096",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      },
+      {
+        "rows": 6206,
+        "dropped_malformed": 0,
+        "dropped_duplicate": 0,
+        "ids": 11,
+        "boxes": 6206,
+        "sequence": "dancetrack0099",
+        "frame_rate": "20",
+        "im_w": "1920",
+        "im_h": "1080"
+      }
+    ],
+    "data_root": "/Users/allisondu/oc-sort-gru/datasets_gru/dancetrack_gt",
+    "sampling": {
+      "mode": "standard",
+      "history_len": 10,
+      "min_valid_obs": 10,
+      "max_trailing_gap": 0,
+      "require_full_history": true
+    },
+    "augmentation": null,
+    "gap_sampling": null,
+    "split": {
+      "path": "/Users/allisondu/oc-sort-gru/configs/gru/dancetrack_split_v2.json",
+      "sha256": "e6c9e1d564ffd06d039ebf603b3c7fea840d3d9ce7db900d8de1aab71034e57f",
+      "split_id": "dancetrack-train-gru-holdout-v2",
+      "split_version": 2,
+      "seed": 0
+    },
+    "num_holdout_windows": 34048,
+    "feature_version": 1,
+    "normalization": {
+      "in_mean": [
+        0.00033384686949010703,
+        -0.00416182441545181,
+        -0.00037303112747427106,
+        -0.000355157833218222
+      ],
+      "in_std": [
+        0.1299653836524012,
+        0.08833820525102476,
+        0.23233238701669864,
+        0.12578684799539
+      ],
+      "out_mean": [
+        -0.00012936238245080318,
+        -0.00015767289653115412,
+        -0.00015430223333700807,
+        1.4442875389809177e-05
+      ],
+      "out_std": [
+        0.03253472343535847,
+        0.023169741065852456,
+        0.09296044865392229,
+        0.039763505467825956
+      ],
+      "computed_on": "CLEAN training windows only (valid, non-reference slots)"
+    },
+    "config": {
+      "data_root": "datasets_gru/dancetrack_gt",
+      "split_config": "configs/gru/dancetrack_split_v2.json",
+      "training_mode": "standard",
+      "min_valid_obs": null,
+      "max_trailing_gap": 0,
+      "split": "train",
+      "seqs": null,
+      "max_seqs": null,
+      "max_windows": null,
+      "holdout_seqs": [],
+      "val_guard_dir": "datasets/dancetrack/val",
+      "history_len": 10,
+      "hidden_size": 64,
+      "num_layers": 1,
+      "dropout": 0.0,
+      "epochs": 30,
+      "batch_size": 512,
+      "lr": 0.001,
+      "smooth_l1_beta": 1.0,
+      "seed": 4,
+      "device": "cpu",
+      "out_dir": "gru_runs/seeds_mac/standard/seed4",
+      "tag": "standard v1, split v2, seed 4, Mac CPU",
+      "allow_no_holdout": false,
+      "early_stop_patience": 0,
+      "box_noise": "none",
+      "noise_center_x_std": null,
+      "noise_center_y_std": null,
+      "noise_log_w_std": null,
+      "noise_log_h_std": null,
+      "noise_apply_prob": null,
+      "noise_clip_sigma": null,
+      "train_noise_seed": null,
+      "holdout_noise_seed": 542,
+      "selection_metric": "auto",
+      "dry_run": false
+    },
+    "seed": 4,
+    "device": "cpu",
+    "git_commit": "bf27b738f4927014b4b99f017bc6a122a4e41c32",
+    "torch_version": "2.14.1",
+    "early_stopped": false,
+    "epochs": 30,
+    "epochs_completed": 30,
+    "checkpoint": {
+      "kind": "best",
+      "weights_epoch": 30,
+      "holdout_loss": 0.24714927431336023,
+      "holdout_noisy_loss": null,
+      "selection_metric": "holdout_clean",
+      "selection_loss": 0.24714927431336023,
+      "status": "final",
+      "selection": {
+        "metric": "clean holdout Smooth-L1 (beta 1.0), mean per output element in standardised space, pooled over all holdout windows",
+        "selection_metric": "holdout_clean",
+        "loss_key": "holdout_loss",
+        "rule": "lowest selection loss over epochs >= 1; strict improvement, ties keep earliest epoch",
+        "holdout_sequences": [
+          "dancetrack0027",
+          "dancetrack0055",
+          "dancetrack0066",
+          "dancetrack0082",
+          "dancetrack0098"
+        ]
+      }
+    },
+    "loss_history": [
+      {
+        "epoch": 0,
+        "eval_train_loss": 0.3174005299825121,
+        "holdout_loss": 0.3614251237166555,
+        "holdout_noisy_loss": null
+      },
+      {
+        "epoch": 1,
+        "train_loss": 0.24925810736171977,
+        "eval_train_loss": 0.23973823637014097,
+        "holdout_loss": 0.2696516460045836,
+        "holdout_noisy_loss": null,
+        "seconds": 6.9974000453948975
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.23861847656596566,
+        "eval_train_loss": 0.23762302823542414,
+        "holdout_loss": 0.2665050791618519,
+        "holdout_noisy_loss": null,
+        "seconds": 7.135679006576538
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.23669726793299017,
+        "eval_train_loss": 0.23594807220237793,
+        "holdout_loss": 0.2643202095103443,
+        "holdout_noisy_loss": null,
+        "seconds": 7.1514739990234375
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.2353235296777024,
+        "eval_train_loss": 0.2345291276183645,
+        "holdout_loss": 0.2626071890493981,
+        "holdout_noisy_loss": null,
+        "seconds": 6.858136892318726
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.2340724814644794,
+        "eval_train_loss": 0.23304333454706197,
+        "holdout_loss": 0.2610122131225758,
+        "holdout_noisy_loss": null,
+        "seconds": 6.801642179489136
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.23292751822787053,
+        "eval_train_loss": 0.23213731618856379,
+        "holdout_loss": 0.259546538940946,
+        "holdout_noisy_loss": null,
+        "seconds": 6.859020233154297
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.23189290546367258,
+        "eval_train_loss": 0.23104990908339929,
+        "holdout_loss": 0.25827490655999435,
+        "holdout_noisy_loss": null,
+        "seconds": 6.843344211578369
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.23091482790987106,
+        "eval_train_loss": 0.23012912902742816,
+        "holdout_loss": 0.2573080936768897,
+        "holdout_noisy_loss": null,
+        "seconds": 7.861737966537476
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.23021231215331972,
+        "eval_train_loss": 0.22944081053338816,
+        "holdout_loss": 0.25639254571799946,
+        "holdout_noisy_loss": null,
+        "seconds": 6.86567497253418
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.22930692602269018,
+        "eval_train_loss": 0.22861034486665835,
+        "holdout_loss": 0.2552096229746826,
+        "holdout_noisy_loss": null,
+        "seconds": 6.88614296913147
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.22857885608046324,
+        "eval_train_loss": 0.228098984313013,
+        "holdout_loss": 0.25459664342994975,
+        "holdout_noisy_loss": null,
+        "seconds": 6.908345937728882
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.22785878601352783,
+        "eval_train_loss": 0.22685067335178666,
+        "holdout_loss": 0.2532676184984078,
+        "holdout_noisy_loss": null,
+        "seconds": 7.032076835632324
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.22709543762338122,
+        "eval_train_loss": 0.22620124264812666,
+        "holdout_loss": 0.25265542815502423,
+        "holdout_noisy_loss": null,
+        "seconds": 6.906257152557373
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.22634362178467393,
+        "eval_train_loss": 0.22565660756795297,
+        "holdout_loss": 0.2518005026014228,
+        "holdout_noisy_loss": null,
+        "seconds": 7.184941053390503
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.2258113320801676,
+        "eval_train_loss": 0.22538930109050895,
+        "holdout_loss": 0.2509755165057075,
+        "holdout_noisy_loss": null,
+        "seconds": 6.725914001464844
+      },
+      {
+        "epoch": 16,
+        "train_loss": 0.22522327037611367,
+        "eval_train_loss": 0.22463907723511756,
+        "holdout_loss": 0.2507428078723133,
+        "holdout_noisy_loss": null,
+        "seconds": 6.688571929931641
+      },
+      {
+        "epoch": 17,
+        "train_loss": 0.22485826899300737,
+        "eval_train_loss": 0.22412237772809032,
+        "holdout_loss": 0.2492573216445464,
+        "holdout_noisy_loss": null,
+        "seconds": 6.704671144485474
+      },
+      {
+        "epoch": 18,
+        "train_loss": 0.22443393955832905,
+        "eval_train_loss": 0.2237236396190913,
+        "holdout_loss": 0.24949691259771362,
+        "holdout_noisy_loss": null,
+        "seconds": 6.596195697784424
+      },
+      {
+        "epoch": 19,
+        "train_loss": 0.22399395732433117,
+        "eval_train_loss": 0.22328062626208658,
+        "holdout_loss": 0.2491225658502794,
+        "holdout_noisy_loss": null,
+        "seconds": 6.476596832275391
+      },
+      {
+        "epoch": 20,
+        "train_loss": 0.22361258307273446,
+        "eval_train_loss": 0.22289737895240716,
+        "holdout_loss": 0.24864968366192697,
+        "holdout_noisy_loss": null,
+        "seconds": 6.493314981460571
+      },
+      {
+        "epoch": 21,
+        "train_loss": 0.22329954418939413,
+        "eval_train_loss": 0.22257342331239588,
+        "holdout_loss": 0.24848747208602445,
+        "holdout_noisy_loss": null,
+        "seconds": 6.45409893989563
+      },
+      {
+        "epoch": 22,
+        "train_loss": 0.22299384433276875,
+        "eval_train_loss": 0.22242899890135037,
+        "holdout_loss": 0.2483712739514229,
+        "holdout_noisy_loss": null,
+        "seconds": 6.469583034515381
+      },
+      {
+        "epoch": 23,
+        "train_loss": 0.22276287111117668,
+        "eval_train_loss": 0.22196861938432672,
+        "holdout_loss": 0.24809233765853078,
+        "holdout_noisy_loss": null,
+        "seconds": 6.439363956451416
+      },
+      {
+        "epoch": 24,
+        "train_loss": 0.22250155984228828,
+        "eval_train_loss": 0.22183467722233427,
+        "holdout_loss": 0.24788160790178113,
+        "holdout_noisy_loss": null,
+        "seconds": 6.467249155044556
+      },
+      {
+        "epoch": 25,
+        "train_loss": 0.22227814801267742,
+        "eval_train_loss": 0.22146508442128973,
+        "holdout_loss": 0.24811859955464988,
+        "holdout_noisy_loss": null,
+        "seconds": 6.4774839878082275
+      },
+      {
+        "epoch": 26,
+        "train_loss": 0.22194203724156542,
+        "eval_train_loss": 0.2212740596349148,
+        "holdout_loss": 0.2479066293042405,
+        "holdout_noisy_loss": null,
+        "seconds": 6.448946952819824
+      },
+      {
+        "epoch": 27,
+        "train_loss": 0.22173192367418526,
+        "eval_train_loss": 0.22119307057109305,
+        "holdout_loss": 0.24818282154269686,
+        "holdout_noisy_loss": null,
+        "seconds": 6.399220943450928
+      },
+      {
+        "epoch": 28,
+        "train_loss": 0.22160552631538757,
+        "eval_train_loss": 0.22065021322785522,
+        "holdout_loss": 0.247636954587205,
+        "holdout_noisy_loss": null,
+        "seconds": 6.429288864135742
+      },
+      {
+        "epoch": 29,
+        "train_loss": 0.22132244770162293,
+        "eval_train_loss": 0.220619775020311,
+        "holdout_loss": 0.24798792645447237,
+        "holdout_noisy_loss": null,
+        "seconds": 6.503745079040527
+      },
+      {
+        "epoch": 30,
+        "train_loss": 0.22117699083593703,
+        "eval_train_loss": 0.2202474383967473,
+        "holdout_loss": 0.24714927431336023,
+        "holdout_noisy_loss": null,
+        "seconds": 6.447280168533325
+      }
+    ],
+    "param_delta_l2": 31.33832160294351,
+    "elapsed_seconds": 275.0326581001282,
+    "created": "2026-12-06T12:37:26"
+  }
+}

@@ -160,3 +160,7 @@ baseline_results/det_cache_smoke_*/
 dancetrack_gt/
 ckpts/
 results/
+
+# presentation outputs (regenerate with presentation/make_*.py)
+/presentation/figures/
+/presentation/figures_poster/

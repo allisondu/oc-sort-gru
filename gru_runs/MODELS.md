@@ -26,3 +26,22 @@ python tools/run_ocsort_dance_local.py -f exps/example/mot/yolox_dancetrack_val.
 ```
 
 To check a download, run `shasum -a 256 <checkpoint>` and compare the output with the table above.
+
+## Seed replication checkpoints (5 seeds per model)
+
+These are the same training settings as above, with seeds 0–4. They were trained on the Mac (CPU) or on Great Lakes (A40); both machines reproduce each other exactly (seed 0 matches the checkpoints above). Each folder holds `best.pt`, `summary.json` and `train.log`.
+
+| Model | Folder | Val HOTA (mean ± sd, 5 seeds) |
+|---|---|---|
+| Standard GRU | `seeds_mac/standard/seed{0-4}/` | 51.66 ± 0.11 |
+| Noise-augmented GRU | `seeds_mac/noise/seed{0-4}/` | 51.89 ± 0.50 |
+| Partial-history GRU (≥3 obs, `jitter_v1`) | `seeds_mac/partial/seed{0-4}/` | 52.13 ± 0.45 |
+| Same partial checkpoints, run with `--gru_min_obs 10` | (same files) | **52.12 ± 0.40**, IDF1 51.29, IDSW 1860 |
+
+The full statistics are in `gru_runs/evaluations/seed_replication/report.md` and `gru_runs/evaluations/eligibility_sweep/summary.json`. Partial-history models were trained with:
+
+```
+python -m gru_motion.train --split_config configs/gru/dancetrack_split_v2.json --training_mode partial \
+    --min_valid_obs 3 --box_noise jitter_v1 --history_len 10 --hidden_size 64 --num_layers 1 --epochs 30 \
+    --batch_size 512 --lr 1e-3 --smooth_l1_beta 1.0 --seed <seed> --out_dir <dir>
+```
