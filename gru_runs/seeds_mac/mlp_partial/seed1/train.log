@@ -1,0 +1,34 @@
+mode partial (min_valid_obs 3, max_trailing_gap 0) | train: 35 sequences, 364 ids, 309600 candidate windows -> 309600 used; feats (309600, 10, 5) targets (309600, 4)
+box noise: {'center_x_std': 0.025, 'center_y_std': 0.025, 'log_w_std': 0.025, 'log_h_std': 0.025, 'apply_prob': 1.0, 'clip_sigma': 3.0, 'noise_model': 'per-observation iid truncated Gaussian, size-relative (cxcywh)', 'noise_model_version': 1} | train noise seed 1, holdout noise seed 542
+epoch 0 | eval train (clean) 0.32442 | holdout clean 0.36968 | holdout noisy 0.53108
+epoch 1 | train (noisy) 0.40852 | eval train (clean) 0.29801 | holdout clean 0.33289 | holdout noisy 0.43150 | 2.74s | best
+epoch 2 | train (noisy) 0.39618 | eval train (clean) 0.29811 | holdout clean 0.33248 | holdout noisy 0.42647 | 2.54s | best
+epoch 3 | train (noisy) 0.39265 | eval train (clean) 0.29947 | holdout clean 0.33332 | holdout noisy 0.42320 | 2.51s | best
+epoch 4 | train (noisy) 0.39077 | eval train (clean) 0.29874 | holdout clean 0.33272 | holdout noisy 0.42253 | 2.60s | best
+epoch 5 | train (noisy) 0.38928 | eval train (clean) 0.29924 | holdout clean 0.33350 | holdout noisy 0.42080 | 2.52s | best
+epoch 6 | train (noisy) 0.38797 | eval train (clean) 0.29881 | holdout clean 0.33263 | holdout noisy 0.42027 | 2.60s | best
+epoch 7 | train (noisy) 0.38707 | eval train (clean) 0.29935 | holdout clean 0.33334 | holdout noisy 0.41932 | 2.51s | best
+epoch 8 | train (noisy) 0.38641 | eval train (clean) 0.29614 | holdout clean 0.32967 | holdout noisy 0.41835 | 2.53s | best
+epoch 9 | train (noisy) 0.38534 | eval train (clean) 0.29421 | holdout clean 0.32753 | holdout noisy 0.41896 | 2.56s
+epoch 10 | train (noisy) 0.38542 | eval train (clean) 0.29698 | holdout clean 0.33124 | holdout noisy 0.41842 | 2.55s
+epoch 11 | train (noisy) 0.38495 | eval train (clean) 0.29816 | holdout clean 0.33145 | holdout noisy 0.41716 | 2.55s | best
+epoch 12 | train (noisy) 0.38454 | eval train (clean) 0.29441 | holdout clean 0.32707 | holdout noisy 0.41580 | 2.56s | best
+epoch 13 | train (noisy) 0.38390 | eval train (clean) 0.29684 | holdout clean 0.33026 | holdout noisy 0.41698 | 2.54s
+epoch 14 | train (noisy) 0.38347 | eval train (clean) 0.29432 | holdout clean 0.32763 | holdout noisy 0.41576 | 2.52s | best
+epoch 15 | train (noisy) 0.38317 | eval train (clean) 0.30124 | holdout clean 0.33555 | holdout noisy 0.41914 | 2.56s
+epoch 16 | train (noisy) 0.38316 | eval train (clean) 0.29367 | holdout clean 0.32732 | holdout noisy 0.41645 | 2.52s
+epoch 17 | train (noisy) 0.38313 | eval train (clean) 0.29450 | holdout clean 0.32771 | holdout noisy 0.41673 | 2.53s
+epoch 18 | train (noisy) 0.38257 | eval train (clean) 0.29026 | holdout clean 0.32396 | holdout noisy 0.41566 | 2.53s | best
+epoch 19 | train (noisy) 0.38258 | eval train (clean) 0.29556 | holdout clean 0.33003 | holdout noisy 0.41600 | 2.50s
+epoch 20 | train (noisy) 0.38176 | eval train (clean) 0.29062 | holdout clean 0.32444 | holdout noisy 0.41521 | 2.51s | best
+epoch 21 | train (noisy) 0.38191 | eval train (clean) 0.29168 | holdout clean 0.32587 | holdout noisy 0.41578 | 2.53s
+epoch 22 | train (noisy) 0.38216 | eval train (clean) 0.29255 | holdout clean 0.32673 | holdout noisy 0.41581 | 2.53s
+epoch 23 | train (noisy) 0.38134 | eval train (clean) 0.29110 | holdout clean 0.32623 | holdout noisy 0.41552 | 2.51s
+epoch 24 | train (noisy) 0.38137 | eval train (clean) 0.29072 | holdout clean 0.32507 | holdout noisy 0.41460 | 2.50s | best
+epoch 25 | train (noisy) 0.38128 | eval train (clean) 0.29293 | holdout clean 0.32677 | holdout noisy 0.41510 | 2.52s
+epoch 26 | train (noisy) 0.38145 | eval train (clean) 0.28936 | holdout clean 0.32308 | holdout noisy 0.41439 | 2.50s | best
+epoch 27 | train (noisy) 0.38130 | eval train (clean) 0.29009 | holdout clean 0.32466 | holdout noisy 0.41569 | 2.53s
+epoch 28 | train (noisy) 0.38097 | eval train (clean) 0.29423 | holdout clean 0.32845 | holdout noisy 0.41478 | 2.51s
+epoch 29 | train (noisy) 0.38078 | eval train (clean) 0.29180 | holdout clean 0.32669 | holdout noisy 0.41548 | 2.53s
+epoch 30 | train (noisy) 0.38049 | eval train (clean) 0.29167 | holdout clean 0.32645 | holdout noisy 0.41436 | 2.50s | best
+last.pt = epoch 30 | best.pt = epoch 30 (holdout_noisy 0.41436) | 188.0s total

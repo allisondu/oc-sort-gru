@@ -19,5 +19,12 @@ All runs use the same cached YOLOX detections (`pretrained/ocsort_dance_model.pt
 | `seed_noise_s{0-4}` | Noise-augmented GRU, seeds 0–4 | `gru_runs/seeds_mac/noise/seed{N}/best.pt` | full 10-frame history |
 | `seed_partial_s{0-4}` | Partial-history GRU, seeds 0–4 | `gru_runs/seeds_mac/partial/seed{N}/best.pt` | ≥ 3 of 10 observed (as trained) |
 | `sweep_partial_k{5,7,10}_s{0-4}` | Partial-history checkpoints with a stricter threshold (`--gru_min_obs K`) | same as `seed_partial_s{N}` | ≥ K of 10 observed |
+| `seed_mlp_noise_s{0-4}` | Noise-augmented MLP (2×96), seeds 0–4 | `gru_runs/seeds_mac/mlp_noise/seed{N}/best.pt` | full 10-frame history |
+| `seed_mlp_partial_s{0-4}` | Partial-history MLP, seeds 0–4 | `gru_runs/seeds_mac/mlp_partial/seed{N}/best.pt` | ≥ 3 of 10 observed (as trained) |
+| `seed_mlp_partial_k10_s{0-4}` | Partial-history MLP checkpoints with `--gru_min_obs 10` | same as `seed_mlp_partial_s{N}` | full 10-frame history |
+| `gap_baseline_{fp16,jit0,jit1,jit2}` | OC-SORT on perturbed detections (FP16-rounded / 0.25 px jitter); see `../gap_51_vs_52/report.md` | – | – |
+| `gap_gruk10_s{0,1}_{fp16,jit0,jit1,jit2}` | Partial-trained GRU (K=10), seeds 0–1, on the same perturbed detections | `gru_runs/seeds_mac/partial/seed{N}/best.pt` | full 10-frame history |
 
-The headline configuration (partial-trained GRU on full-history tracks only) is `sweep_partial_k10_s{0-4}`. The aggregated statistics are in `../seed_replication/report.md`, and the sweep summary is in `../eligibility_sweep/summary.json`.
+The best GRU configuration (partial-trained, full-history tracks only) is `sweep_partial_k10_s{0-4}`; the best overall is the partial-trained MLP on full-history tracks, `seed_mlp_partial_k10_s{0-4}`. The aggregated statistics are in `../seed_replication/report.md`, and the sweep summary is in `../eligibility_sweep/summary.json`.
+
+Comparisons: MLP vs GRU in `../mlp_vs_gru/report.md`; the 51.54 vs 52.1 baseline gap in `../gap_51_vs_52/report.md`.

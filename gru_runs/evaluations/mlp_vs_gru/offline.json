@@ -1,0 +1,346 @@
+{
+ "num_windows": 34048,
+ "noisy_holdout_hash_matches_training": true,
+ "models": {
+  "noise_s0": {
+   "arch": "gru",
+   "num_params": 13892,
+   "path": "gru_runs/seeds_mac/noise/seed0/best.pt",
+   "clean": {
+    "iou_mean": 0.8873063469392777,
+    "iou_ge_0.7": 0.9644619360902256,
+    "macro_iou": 0.8849882975365473,
+    "us_per_window_batched": 6.154944225600868
+   },
+   "noisy": {
+    "iou_mean": 0.8663047700781725,
+    "iou_ge_0.7": 0.9562676221804511,
+    "macro_iou": 0.8641917336513085,
+    "us_per_window_batched": 5.455469718960961
+   }
+  },
+  "noise_s1": {
+   "arch": "gru",
+   "num_params": 13892,
+   "path": "gru_runs/seeds_mac/noise/seed1/best.pt",
+   "clean": {
+    "iou_mean": 0.8874523230319906,
+    "iou_ge_0.7": 0.9644913063909775,
+    "macro_iou": 0.8852069438551007,
+    "us_per_window_batched": 5.686567491418253
+   },
+   "noisy": {
+    "iou_mean": 0.8661816487726406,
+    "iou_ge_0.7": 0.9560914003759399,
+    "macro_iou": 0.8641006828961251,
+    "us_per_window_batched": 5.343554217907332
+   }
+  },
+  "noise_s2": {
+   "arch": "gru",
+   "num_params": 13892,
+   "path": "gru_runs/seeds_mac/noise/seed2/best.pt",
+   "clean": {
+    "iou_mean": 0.8866986885372835,
+    "iou_ge_0.7": 0.9643150845864662,
+    "macro_iou": 0.884414157575315,
+    "us_per_window_batched": 5.885974714235767
+   },
+   "noisy": {
+    "iou_mean": 0.8662315751541132,
+    "iou_ge_0.7": 0.9557683270676691,
+    "macro_iou": 0.8641793226851435,
+    "us_per_window_batched": 6.12059445363838
+   }
+  },
+  "noise_s3": {
+   "arch": "gru",
+   "num_params": 13892,
+   "path": "gru_runs/seeds_mac/noise/seed3/best.pt",
+   "clean": {
+    "iou_mean": 0.887554770769291,
+    "iou_ge_0.7": 0.9647556390977443,
+    "macro_iou": 0.8853145265171595,
+    "us_per_window_batched": 5.702913268694664
+   },
+   "noisy": {
+    "iou_mean": 0.866245404885481,
+    "iou_ge_0.7": 0.9558858082706767,
+    "macro_iou": 0.8642424758974645,
+    "us_per_window_batched": 5.320445868841817
+   }
+  },
+  "noise_s4": {
+   "arch": "gru",
+   "num_params": 13892,
+   "path": "gru_runs/seeds_mac/noise/seed4/best.pt",
+   "clean": {
+    "iou_mean": 0.8875715776669798,
+    "iou_ge_0.7": 0.9645206766917294,
+    "macro_iou": 0.8854193649839786,
+    "us_per_window_batched": 5.26644736650392
+   },
+   "noisy": {
+    "iou_mean": 0.86621320337529,
+    "iou_ge_0.7": 0.9560032894736842,
+    "macro_iou": 0.8642210931972505,
+    "us_per_window_batched": 5.419090929282724
+   }
+  },
+  "partial_s0": {
+   "arch": "gru",
+   "num_params": 13892,
+   "path": "gru_runs/seeds_mac/partial/seed0/best.pt",
+   "clean": {
+    "iou_mean": 0.8870783538158047,
+    "iou_ge_0.7": 0.9649318609022557,
+    "macro_iou": 0.884855049558406,
+    "us_per_window_batched": 5.8840632059708105
+   },
+   "noisy": {
+    "iou_mean": 0.8661641639676372,
+    "iou_ge_0.7": 0.9558270676691729,
+    "macro_iou": 0.8640961741527505,
+    "us_per_window_batched": 5.884206386422432
+   }
+  },
+  "partial_s1": {
+   "arch": "gru",
+   "num_params": 13892,
+   "path": "gru_runs/seeds_mac/partial/seed1/best.pt",
+   "clean": {
+    "iou_mean": 0.8865918598958485,
+    "iou_ge_0.7": 0.9644913063909775,
+    "macro_iou": 0.8842736666988525,
+    "us_per_window_batched": 5.609885309076661
+   },
+   "noisy": {
+    "iou_mean": 0.8659907652001643,
+    "iou_ge_0.7": 0.9560032894736842,
+    "macro_iou": 0.8638948775779184,
+    "us_per_window_batched": 5.862488251295872
+   }
+  },
+  "partial_s2": {
+   "arch": "gru",
+   "num_params": 13892,
+   "path": "gru_runs/seeds_mac/partial/seed2/best.pt",
+   "clean": {
+    "iou_mean": 0.8868912320989764,
+    "iou_ge_0.7": 0.9659304511278195,
+    "macro_iou": 0.8846497333208804,
+    "us_per_window_batched": 5.973241216390607
+   },
+   "noisy": {
+    "iou_mean": 0.8662941125521794,
+    "iou_ge_0.7": 0.9566494360902256,
+    "macro_iou": 0.864205080096883,
+    "us_per_window_batched": 6.463004434695713
+   }
+  },
+  "partial_s3": {
+   "arch": "gru",
+   "num_params": 13892,
+   "path": "gru_runs/seeds_mac/partial/seed3/best.pt",
+   "clean": {
+    "iou_mean": 0.8880801287081702,
+    "iou_ge_0.7": 0.9648731203007519,
+    "macro_iou": 0.8858544680325355,
+    "us_per_window_batched": 5.766208735286981
+   },
+   "noisy": {
+    "iou_mean": 0.8658669556538536,
+    "iou_ge_0.7": 0.9559739191729323,
+    "macro_iou": 0.8638409647291093,
+    "us_per_window_batched": 5.6770148018715965
+   }
+  },
+  "partial_s4": {
+   "arch": "gru",
+   "num_params": 13892,
+   "path": "gru_runs/seeds_mac/partial/seed4/best.pt",
+   "clean": {
+    "iou_mean": 0.8874163527184324,
+    "iou_ge_0.7": 0.9650787124060151,
+    "macro_iou": 0.8850001416579054,
+    "us_per_window_batched": 5.636897407713061
+   },
+   "noisy": {
+    "iou_mean": 0.8657247865133215,
+    "iou_ge_0.7": 0.9565025845864662,
+    "macro_iou": 0.8636999101682699,
+    "us_per_window_batched": 5.625919027095774
+   }
+  },
+  "mlp_noise_s0": {
+   "arch": "mlp",
+   "num_params": 14596,
+   "path": "gru_runs/seeds_mac/mlp_noise/seed0/best.pt",
+   "clean": {
+    "iou_mean": 0.8874249411436403,
+    "iou_ge_0.7": 0.9647556390977443,
+    "macro_iou": 0.8850863223804998,
+    "us_per_window_batched": 1.1216701429126754
+   },
+   "noisy": {
+    "iou_mean": 0.8659301266841019,
+    "iou_ge_0.7": 0.9554452537593985,
+    "macro_iou": 0.8638032659656243,
+    "us_per_window_batched": 1.0729289234110813
+   }
+  },
+  "mlp_noise_s1": {
+   "arch": "mlp",
+   "num_params": 14596,
+   "path": "gru_runs/seeds_mac/mlp_noise/seed1/best.pt",
+   "clean": {
+    "iou_mean": 0.8880059604028158,
+    "iou_ge_0.7": 0.9653724154135338,
+    "macro_iou": 0.8856108193938972,
+    "us_per_window_batched": 1.0960568026786133
+   },
+   "noisy": {
+    "iou_mean": 0.8662364653685243,
+    "iou_ge_0.7": 0.9564438439849624,
+    "macro_iou": 0.8640987780500566,
+    "us_per_window_batched": 1.1044150897602838
+   }
+  },
+  "mlp_noise_s2": {
+   "arch": "mlp",
+   "num_params": 14596,
+   "path": "gru_runs/seeds_mac/mlp_noise/seed2/best.pt",
+   "clean": {
+    "iou_mean": 0.8884418051262716,
+    "iou_ge_0.7": 0.9651961936090225,
+    "macro_iou": 0.8861968796557658,
+    "us_per_window_batched": 1.097724771512676
+   },
+   "noisy": {
+    "iou_mean": 0.8661541699190253,
+    "iou_ge_0.7": 0.9566494360902256,
+    "macro_iou": 0.8641685913966757,
+    "us_per_window_batched": 1.1116989251030118
+   }
+  },
+  "mlp_noise_s3": {
+   "arch": "mlp",
+   "num_params": 14596,
+   "path": "gru_runs/seeds_mac/mlp_noise/seed3/best.pt",
+   "clean": {
+    "iou_mean": 0.8876742018460829,
+    "iou_ge_0.7": 0.9647850093984962,
+    "macro_iou": 0.8853953166650346,
+    "us_per_window_batched": 1.1084167912267184
+   },
+   "noisy": {
+    "iou_mean": 0.8659313589518981,
+    "iou_ge_0.7": 0.9561207706766918,
+    "macro_iou": 0.8639070580565917,
+    "us_per_window_batched": 1.096848569103802
+   }
+  },
+  "mlp_noise_s4": {
+   "arch": "mlp",
+   "num_params": 14596,
+   "path": "gru_runs/seeds_mac/mlp_noise/seed4/best.pt",
+   "clean": {
+    "iou_mean": 0.8878104603421655,
+    "iou_ge_0.7": 0.9649024906015038,
+    "macro_iou": 0.8853949037620584,
+    "us_per_window_batched": 1.1162158108690117
+   },
+   "noisy": {
+    "iou_mean": 0.866005296503072,
+    "iou_ge_0.7": 0.955797697368421,
+    "macro_iou": 0.8639058394060186,
+    "us_per_window_batched": 1.0745173285545035
+   }
+  },
+  "mlp_partial_s0": {
+   "arch": "mlp",
+   "num_params": 14596,
+   "path": "gru_runs/seeds_mac/mlp_partial/seed0/best.pt",
+   "clean": {
+    "iou_mean": 0.8878864896280414,
+    "iou_ge_0.7": 0.9650787124060151,
+    "macro_iou": 0.8855095646884191,
+    "us_per_window_batched": 1.083783687970293
+   },
+   "noisy": {
+    "iou_mean": 0.8659321086887283,
+    "iou_ge_0.7": 0.9552984022556391,
+    "macro_iou": 0.8638670264802247,
+    "us_per_window_batched": 1.105936240163917
+   }
+  },
+  "mlp_partial_s1": {
+   "arch": "mlp",
+   "num_params": 14596,
+   "path": "gru_runs/seeds_mac/mlp_partial/seed1/best.pt",
+   "clean": {
+    "iou_mean": 0.8872754947195671,
+    "iou_ge_0.7": 0.9646087875939849,
+    "macro_iou": 0.884805551197581,
+    "us_per_window_batched": 1.0740045821110376
+   },
+   "noisy": {
+    "iou_mean": 0.8658871371591392,
+    "iou_ge_0.7": 0.9552396616541353,
+    "macro_iou": 0.8637683578501875,
+    "us_per_window_batched": 1.0968350839643142
+   }
+  },
+  "mlp_partial_s2": {
+   "arch": "mlp",
+   "num_params": 14596,
+   "path": "gru_runs/seeds_mac/mlp_partial/seed2/best.pt",
+   "clean": {
+    "iou_mean": 0.8881368523198364,
+    "iou_ge_0.7": 0.9652255639097744,
+    "macro_iou": 0.8857725988927836,
+    "us_per_window_batched": 1.036481586553216
+   },
+   "noisy": {
+    "iou_mean": 0.8662508373043196,
+    "iou_ge_0.7": 0.9561501409774437,
+    "macro_iou": 0.864184746236653,
+    "us_per_window_batched": 1.0847455640962431
+   }
+  },
+  "mlp_partial_s3": {
+   "arch": "mlp",
+   "num_params": 14596,
+   "path": "gru_runs/seeds_mac/mlp_partial/seed3/best.pt",
+   "clean": {
+    "iou_mean": 0.8878712603910329,
+    "iou_ge_0.7": 0.9649906015037594,
+    "macro_iou": 0.8854886277939071,
+    "us_per_window_batched": 1.0650662288822048
+   },
+   "noisy": {
+    "iou_mean": 0.8657666531282101,
+    "iou_ge_0.7": 0.9559151785714286,
+    "macro_iou": 0.863735038716215,
+    "us_per_window_batched": 1.0372757874153506
+   }
+  },
+  "mlp_partial_s4": {
+   "arch": "mlp",
+   "num_params": 14596,
+   "path": "gru_runs/seeds_mac/mlp_partial/seed4/best.pt",
+   "clean": {
+    "iou_mean": 0.886513785916149,
+    "iou_ge_0.7": 0.9656073778195489,
+    "macro_iou": 0.8842879323540455,
+    "us_per_window_batched": 1.104498294848884
+   },
+   "noisy": {
+    "iou_mean": 0.8656870373473118,
+    "iou_ge_0.7": 0.9559151785714286,
+    "macro_iou": 0.8636376610090413,
+    "us_per_window_batched": 1.0619468672043046
+   }
+  }
+ }
+}

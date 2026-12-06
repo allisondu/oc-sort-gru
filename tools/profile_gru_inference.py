@@ -25,8 +25,12 @@ import numpy as np
 
 CKPTS = {"std": "gru_runs/standard_v1/seed0_a40/best.pt",
          "noise": "gru_runs/noise_augmented/standard_v1_seed0_a40/best.pt",
-         "gap": "gru_runs/gap_aware/noise_v1_seed0_a40/best.pt"}
-TRACKERS = ("ocsort", "std", "noise", "gap")
+         "gap": "gru_runs/gap_aware/noise_v1_seed0_a40/best.pt",
+         "partial_k10": "gru_runs/seeds_mac/partial/seed0/best.pt",
+         "mlp_noise": "gru_runs/seeds_mac/mlp_noise/seed0/best.pt",
+         "mlp_partial_k10": "gru_runs/seeds_mac/mlp_partial/seed0/best.pt"}
+MIN_OBS = {"partial_k10": 10, "mlp_partial_k10": 10}     # runtime --gru_min_obs for these entries
+TRACKERS = ("ocsort", "std", "noise", "gap", "partial_k10", "mlp_noise", "mlp_partial_k10")
 
 
 def setup(root, threads):
@@ -57,7 +61,7 @@ def make(kind, predictors):
         from trackers.ocsort_tracker.ocsort import OCSort
         return OCSort(det_thresh=a.track_thresh, **kw), a
     from trackers.ocsort_gru import OCSortGRU
-    return OCSortGRU(det_thresh=a.track_thresh, predictor=predictors[kind], **kw), a
+    return OCSortGRU(det_thresh=a.track_thresh, predictor=predictors[kind], min_obs=MIN_OBS.get(kind), **kw), a
 
 
 def run_seq(kind, predictors, dets, img_hw, img_size):
@@ -79,7 +83,7 @@ def run_seq(kind, predictors, dets, img_hw, img_size):
 def predictors_for(root):
     from gru_motion import GRUBoxPredictor
     return {k: GRUBoxPredictor.from_checkpoint(os.path.join(root, v) if not os.path.isabs(v) else v)
-            for k, v in CKPTS.items()}
+            for k, v in CKPTS.items() if os.path.exists(os.path.join(root, v))}
 
 
 def cmd_bench(a, root, torch):

@@ -22,7 +22,9 @@ BASE = ROOT / "gru_runs/evaluations/tracking_standard_v1_val/trackeval_eval_base
 OUT = ROOT / "gru_runs/evaluations/seed_replication"
 METRICS = ["HOTA", "AssA", "DetA", "IDF1", "MOTA", "IDSW", "Frag"]
 NAMES = {"standard": "Standard GRU", "noise": "Noise-augmented GRU", "partial": "Partial-history GRU (noise)",
-         "partial_k10": "Partial-trained GRU, full-history tracks only (K=10)"}
+         "partial_k10": "Partial-trained GRU, full-history tracks only (K=10)",
+         "mlp_noise": "Noise-augmented MLP", "mlp_partial": "Partial-history MLP (noise)",
+         "mlp_partial_k10": "Partial-trained MLP, full-history tracks only (K=10)"}
 
 
 def pooled(d):
@@ -81,7 +83,8 @@ for v, rs in runs.items():
 # paired comparisons on shared seeds
 pairs = {}
 for a, b in (("noise", "standard"), ("partial", "noise"), ("partial", "standard"), ("partial_k10", "noise"),
-             ("partial_k10", "partial")):
+             ("partial_k10", "partial"), ("mlp_noise", "noise"), ("mlp_partial", "partial"),
+             ("mlp_partial_k10", "partial_k10")):
     if a in runs and b in runs:
         sh = sorted(set(runs[a]) & set(runs[b]))
         if len(sh) > 1:
