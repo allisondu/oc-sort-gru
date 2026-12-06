@@ -1,0 +1,567 @@
+{
+  "names": [
+    "ocsort",
+    "gru_k10"
+  ],
+  "runs": {
+    "ocsort": "/Users/nickduggan/Desktop/umich/542/oc-sort-gru/gru_runs/tracker_outputs/tracker_outputs/eval_baseline_ocsort",
+    "gru_k10": "/Users/nickduggan/Desktop/umich/542/oc-sort-gru/gru_runs/tracker_outputs/tracker_outputs/sweep_partial_k10_s0"
+  },
+  "gt_root": "/Users/nickduggan/Desktop/umich/542/oc-sort-gru/datasets/dancetrack/val",
+  "sequences": [
+    "dancetrack0004",
+    "dancetrack0005",
+    "dancetrack0007",
+    "dancetrack0010",
+    "dancetrack0014",
+    "dancetrack0018",
+    "dancetrack0019",
+    "dancetrack0025",
+    "dancetrack0026",
+    "dancetrack0030",
+    "dancetrack0034",
+    "dancetrack0035",
+    "dancetrack0041",
+    "dancetrack0043",
+    "dancetrack0047",
+    "dancetrack0058",
+    "dancetrack0063",
+    "dancetrack0065",
+    "dancetrack0073",
+    "dancetrack0077",
+    "dancetrack0079",
+    "dancetrack0081",
+    "dancetrack0090",
+    "dancetrack0094",
+    "dancetrack0097"
+  ],
+  "match_tol": 10,
+  "motion_cut_points": [
+    0.012497332841548102,
+    0.023011423872228
+  ],
+  "gt_boxes": {
+    "dancetrack0004": 4586,
+    "dancetrack0005": 4739,
+    "dancetrack0007": 9471,
+    "dancetrack0010": 7029,
+    "dancetrack0014": 12655,
+    "dancetrack0018": 2935,
+    "dancetrack0019": 16504,
+    "dancetrack0025": 7079,
+    "dancetrack0026": 3993,
+    "dancetrack0030": 7572,
+    "dancetrack0034": 11142,
+    "dancetrack0035": 5263,
+    "dancetrack0041": 16738,
+    "dancetrack0043": 1675,
+    "dancetrack0047": 9410,
+    "dancetrack0058": 11050,
+    "dancetrack0063": 7614,
+    "dancetrack0065": 3505,
+    "dancetrack0073": 8470,
+    "dancetrack0077": 10827,
+    "dancetrack0079": 14523,
+    "dancetrack0081": 18809,
+    "dancetrack0090": 13142,
+    "dancetrack0094": 11749,
+    "dancetrack0097": 4668
+  },
+  "per_run": {
+    "ocsort": {
+      "idsw": 1902,
+      "by_cause": {
+        "rebirth": 374,
+        "stolen": 475,
+        "swap": 118,
+        "takeover": 935
+      },
+      "by_motion": {
+        "near_linear": {
+          "idsw": 324,
+          "gt_boxes": 70731,
+          "per_1000_boxes": 4.581
+        },
+        "mid": {
+          "idsw": 587,
+          "gt_boxes": 70731,
+          "per_1000_boxes": 8.299
+        },
+        "high_accel": {
+          "idsw": 796,
+          "gt_boxes": 70732,
+          "per_1000_boxes": 11.254
+        },
+        "short_history": {
+          "idsw": 195,
+          "gt_boxes": 12954,
+          "per_1000_boxes": 15.053
+        }
+      },
+      "by_status": {
+        "both": 1585,
+        "fixed": 317
+      },
+      "after_gap_frac": 0.8686,
+      "median_frames_unmatched": 3.0,
+      "trackeval_check": "match"
+    },
+    "gru_k10": {
+      "idsw": 1858,
+      "by_cause": {
+        "rebirth": 372,
+        "stolen": 463,
+        "swap": 128,
+        "takeover": 895
+      },
+      "by_motion": {
+        "near_linear": {
+          "idsw": 333,
+          "gt_boxes": 70731,
+          "per_1000_boxes": 4.708
+        },
+        "mid": {
+          "idsw": 561,
+          "gt_boxes": 70731,
+          "per_1000_boxes": 7.931
+        },
+        "high_accel": {
+          "idsw": 771,
+          "gt_boxes": 70732,
+          "per_1000_boxes": 10.9
+        },
+        "short_history": {
+          "idsw": 193,
+          "gt_boxes": 12954,
+          "per_1000_boxes": 14.899
+        }
+      },
+      "by_status": {
+        "both": 1585,
+        "introduced": 273
+      },
+      "after_gap_frac": 0.8649,
+      "median_frames_unmatched": 3.0,
+      "trackeval_check": "match"
+    }
+  },
+  "per_sequence": {
+    "dancetrack0004": {
+      "ocsort": 38,
+      "gru_k10": 26,
+      "fixed": 13,
+      "introduced": 1,
+      "both": 25
+    },
+    "dancetrack0005": {
+      "ocsort": 13,
+      "gru_k10": 11,
+      "fixed": 4,
+      "introduced": 2,
+      "both": 9
+    },
+    "dancetrack0007": {
+      "ocsort": 28,
+      "gru_k10": 24,
+      "fixed": 7,
+      "introduced": 3,
+      "both": 21
+    },
+    "dancetrack0010": {
+      "ocsort": 17,
+      "gru_k10": 14,
+      "fixed": 3,
+      "introduced": 0,
+      "both": 14
+    },
+    "dancetrack0014": {
+      "ocsort": 114,
+      "gru_k10": 108,
+      "fixed": 18,
+      "introduced": 12,
+      "both": 96
+    },
+    "dancetrack0018": {
+      "ocsort": 5,
+      "gru_k10": 4,
+      "fixed": 1,
+      "introduced": 0,
+      "both": 4
+    },
+    "dancetrack0019": {
+      "ocsort": 134,
+      "gru_k10": 138,
+      "fixed": 28,
+      "introduced": 32,
+      "both": 106
+    },
+    "dancetrack0025": {
+      "ocsort": 75,
+      "gru_k10": 79,
+      "fixed": 11,
+      "introduced": 15,
+      "both": 64
+    },
+    "dancetrack0026": {
+      "ocsort": 102,
+      "gru_k10": 88,
+      "fixed": 24,
+      "introduced": 10,
+      "both": 78
+    },
+    "dancetrack0030": {
+      "ocsort": 13,
+      "gru_k10": 13,
+      "fixed": 2,
+      "introduced": 2,
+      "both": 11
+    },
+    "dancetrack0034": {
+      "ocsort": 109,
+      "gru_k10": 107,
+      "fixed": 24,
+      "introduced": 22,
+      "both": 85
+    },
+    "dancetrack0035": {
+      "ocsort": 82,
+      "gru_k10": 77,
+      "fixed": 12,
+      "introduced": 7,
+      "both": 70
+    },
+    "dancetrack0041": {
+      "ocsort": 253,
+      "gru_k10": 259,
+      "fixed": 46,
+      "introduced": 52,
+      "both": 207
+    },
+    "dancetrack0043": {
+      "ocsort": 27,
+      "gru_k10": 31,
+      "fixed": 0,
+      "introduced": 4,
+      "both": 27
+    },
+    "dancetrack0047": {
+      "ocsort": 115,
+      "gru_k10": 113,
+      "fixed": 12,
+      "introduced": 10,
+      "both": 103
+    },
+    "dancetrack0058": {
+      "ocsort": 33,
+      "gru_k10": 25,
+      "fixed": 11,
+      "introduced": 3,
+      "both": 22
+    },
+    "dancetrack0063": {
+      "ocsort": 186,
+      "gru_k10": 183,
+      "fixed": 31,
+      "introduced": 28,
+      "both": 155
+    },
+    "dancetrack0065": {
+      "ocsort": 17,
+      "gru_k10": 17,
+      "fixed": 4,
+      "introduced": 4,
+      "both": 13
+    },
+    "dancetrack0073": {
+      "ocsort": 45,
+      "gru_k10": 44,
+      "fixed": 3,
+      "introduced": 2,
+      "both": 42
+    },
+    "dancetrack0077": {
+      "ocsort": 33,
+      "gru_k10": 31,
+      "fixed": 2,
+      "introduced": 0,
+      "both": 31
+    },
+    "dancetrack0079": {
+      "ocsort": 55,
+      "gru_k10": 55,
+      "fixed": 8,
+      "introduced": 8,
+      "both": 47
+    },
+    "dancetrack0081": {
+      "ocsort": 143,
+      "gru_k10": 148,
+      "fixed": 15,
+      "introduced": 20,
+      "both": 128
+    },
+    "dancetrack0090": {
+      "ocsort": 99,
+      "gru_k10": 95,
+      "fixed": 15,
+      "introduced": 11,
+      "both": 84
+    },
+    "dancetrack0094": {
+      "ocsort": 149,
+      "gru_k10": 152,
+      "fixed": 21,
+      "introduced": 24,
+      "both": 128
+    },
+    "dancetrack0097": {
+      "ocsort": 17,
+      "gru_k10": 16,
+      "fixed": 2,
+      "introduced": 1,
+      "both": 15
+    }
+  },
+  "examples": [
+    {
+      "file": "examples/fixed_dancetrack0063_gt5_f962_swap.png",
+      "run": "ocsort",
+      "status": "fixed",
+      "seq": "dancetrack0063",
+      "frame": 962,
+      "gt_id": 5,
+      "prev_track": 132,
+      "new_track": 137,
+      "last_match_frame": 950,
+      "frames_unmatched": 11,
+      "gt_missing_in_gap": 0,
+      "cause": "swap",
+      "other_gt": 4,
+      "max_overlap": 0.7149,
+      "closest_gt": 4,
+      "motion": "mid",
+      "motion_value": 0.01434,
+      "paired_frame": null
+    },
+    {
+      "file": "examples/fixed_dancetrack0065_gt2_f438_swap.png",
+      "run": "ocsort",
+      "status": "fixed",
+      "seq": "dancetrack0065",
+      "frame": 438,
+      "gt_id": 2,
+      "prev_track": 3,
+      "new_track": 9,
+      "last_match_frame": 434,
+      "frames_unmatched": 3,
+      "gt_missing_in_gap": 0,
+      "cause": "swap",
+      "other_gt": 0,
+      "max_overlap": 0.6559,
+      "closest_gt": 0,
+      "motion": "high_accel",
+      "motion_value": 0.0325,
+      "paired_frame": null
+    },
+    {
+      "file": "examples/fixed_dancetrack0047_gt1_f1032_swap.png",
+      "run": "ocsort",
+      "status": "fixed",
+      "seq": "dancetrack0047",
+      "frame": 1032,
+      "gt_id": 1,
+      "prev_track": 38,
+      "new_track": 39,
+      "last_match_frame": 1030,
+      "frames_unmatched": 1,
+      "gt_missing_in_gap": 0,
+      "cause": "swap",
+      "other_gt": 4,
+      "max_overlap": 0.6043,
+      "closest_gt": 4,
+      "motion": "high_accel",
+      "motion_value": 0.03633,
+      "paired_frame": null
+    },
+    {
+      "file": "examples/fixed_dancetrack0019_gt0_f2023_swap.png",
+      "run": "ocsort",
+      "status": "fixed",
+      "seq": "dancetrack0019",
+      "frame": 2023,
+      "gt_id": 0,
+      "prev_track": 63,
+      "new_track": 62,
+      "last_match_frame": 2021,
+      "frames_unmatched": 1,
+      "gt_missing_in_gap": 0,
+      "cause": "swap",
+      "other_gt": 3,
+      "max_overlap": 0.5854,
+      "closest_gt": 3,
+      "motion": "high_accel",
+      "motion_value": 0.02699,
+      "paired_frame": null
+    },
+    {
+      "file": "examples/fixed_dancetrack0034_gt0_f335_swap.png",
+      "run": "ocsort",
+      "status": "fixed",
+      "seq": "dancetrack0034",
+      "frame": 335,
+      "gt_id": 0,
+      "prev_track": 23,
+      "new_track": 4,
+      "last_match_frame": 334,
+      "frames_unmatched": 0,
+      "gt_missing_in_gap": 0,
+      "cause": "swap",
+      "other_gt": 13,
+      "max_overlap": 0.5402,
+      "closest_gt": 13,
+      "motion": "high_accel",
+      "motion_value": 0.04154,
+      "paired_frame": null
+    },
+    {
+      "file": "examples/fixed_dancetrack0010_gt2_f518_swap.png",
+      "run": "ocsort",
+      "status": "fixed",
+      "seq": "dancetrack0010",
+      "frame": 518,
+      "gt_id": 2,
+      "prev_track": 5,
+      "new_track": 6,
+      "last_match_frame": 517,
+      "frames_unmatched": 0,
+      "gt_missing_in_gap": 0,
+      "cause": "swap",
+      "other_gt": 3,
+      "max_overlap": 0.5242,
+      "closest_gt": 3,
+      "motion": "mid",
+      "motion_value": 0.01616,
+      "paired_frame": null
+    },
+    {
+      "file": "examples/introduced_dancetrack0058_gt3_f639_swap.png",
+      "run": "gru_k10",
+      "status": "introduced",
+      "seq": "dancetrack0058",
+      "frame": 639,
+      "gt_id": 3,
+      "prev_track": 6,
+      "new_track": 8,
+      "last_match_frame": 632,
+      "frames_unmatched": 6,
+      "gt_missing_in_gap": 0,
+      "cause": "swap",
+      "other_gt": 0,
+      "max_overlap": 0.8359,
+      "closest_gt": 0,
+      "motion": "high_accel",
+      "motion_value": 0.03311,
+      "paired_frame": null
+    },
+    {
+      "file": "examples/introduced_dancetrack0026_gt9_f156_swap.png",
+      "run": "gru_k10",
+      "status": "introduced",
+      "seq": "dancetrack0026",
+      "frame": 156,
+      "gt_id": 9,
+      "prev_track": 9,
+      "new_track": 26,
+      "last_match_frame": 150,
+      "frames_unmatched": 5,
+      "gt_missing_in_gap": 0,
+      "cause": "swap",
+      "other_gt": 5,
+      "max_overlap": 0.8307,
+      "closest_gt": 5,
+      "motion": "high_accel",
+      "motion_value": 0.07574,
+      "paired_frame": null
+    },
+    {
+      "file": "examples/introduced_dancetrack0019_gt4_f1413_swap.png",
+      "run": "gru_k10",
+      "status": "introduced",
+      "seq": "dancetrack0019",
+      "frame": 1413,
+      "gt_id": 4,
+      "prev_track": 15,
+      "new_track": 40,
+      "last_match_frame": 1409,
+      "frames_unmatched": 3,
+      "gt_missing_in_gap": 0,
+      "cause": "swap",
+      "other_gt": 0,
+      "max_overlap": 0.6941,
+      "closest_gt": 0,
+      "motion": "near_linear",
+      "motion_value": 0.00976,
+      "paired_frame": null
+    },
+    {
+      "file": "examples/introduced_dancetrack0041_gt17_f895_swap.png",
+      "run": "gru_k10",
+      "status": "introduced",
+      "seq": "dancetrack0041",
+      "frame": 895,
+      "gt_id": 17,
+      "prev_track": 73,
+      "new_track": 77,
+      "last_match_frame": 887,
+      "frames_unmatched": 7,
+      "gt_missing_in_gap": 0,
+      "cause": "swap",
+      "other_gt": 7,
+      "max_overlap": 0.6914,
+      "closest_gt": 7,
+      "motion": "mid",
+      "motion_value": 0.01815,
+      "paired_frame": null
+    },
+    {
+      "file": "examples/introduced_dancetrack0065_gt4_f152_swap.png",
+      "run": "gru_k10",
+      "status": "introduced",
+      "seq": "dancetrack0065",
+      "frame": 152,
+      "gt_id": 4,
+      "prev_track": 3,
+      "new_track": 5,
+      "last_match_frame": 148,
+      "frames_unmatched": 3,
+      "gt_missing_in_gap": 0,
+      "cause": "swap",
+      "other_gt": 1,
+      "max_overlap": 0.6678,
+      "closest_gt": 1,
+      "motion": "high_accel",
+      "motion_value": 0.04084,
+      "paired_frame": null
+    },
+    {
+      "file": "examples/introduced_dancetrack0035_gt4_f637_swap.png",
+      "run": "gru_k10",
+      "status": "introduced",
+      "seq": "dancetrack0035",
+      "frame": 637,
+      "gt_id": 4,
+      "prev_track": 1,
+      "new_track": 7,
+      "last_match_frame": 635,
+      "frames_unmatched": 1,
+      "gt_missing_in_gap": 0,
+      "cause": "swap",
+      "other_gt": 1,
+      "max_overlap": 0.6042,
+      "closest_gt": 1,
+      "motion": "high_accel",
+      "motion_value": 0.02531,
+      "paired_frame": null
+    }
+  ]
+}

@@ -49,8 +49,15 @@ kalman_track  the same filter run along the identity's whole GT track up to a
               repeat. Defined for every gap; this is the GRU's multi-step
               extrapolation without any Kalman fallback.
 
-Any checkpoint that gru_motion.predictor.GRUBoxPredictor can load works as a
---model (e.g. an MLP checkpoint, once it shares that predictor interface).
+<name>_gc      a gap-conditioned checkpoint (motion_models.MotionPredictor,
+              Person B's MLP/GRU): queried once per gap with the 10 history
+              boxes all valid and each slot's frame offset to the target
+              (dt = -(g+1) for the newest), so it predicts the target frame
+              directly at every gap, with no rollout and no fallback.
+
+--model accepts both formats; the checkpoint's own keys decide which: a dict
+with cfg/stats/state is a MotionPredictor, anything else goes through
+gru_motion.predictor.GRUBoxPredictor.
 
 Metrics per (method, gap): IoU with the target (mean, median), fraction with
 IoU < 0.3 (OC-SORT's association threshold), centre error / target height,
@@ -75,6 +82,7 @@ motion_gap     DIAGNOSTIC, uses the hidden GT: mean acceleration
 import argparse
 import csv
 import datetime
+import hashlib
 import json
 import os
 import sys
@@ -233,6 +241,25 @@ def predict_direct(predictor, hist, gaps):
         b, m = gap_windows(hist, g)
         out[g] = xyxy_to_cxcywh(predictor.predict_xyxy(b, m))
     return out
+
+
+def gap_conditioned_offsets(n, g, history_len=L):
+    """Frame offset of each history slot to the target a+g+1: slot k holds frame a-(L-1)+k."""
+    return np.broadcast_to(np.arange(history_len, dtype=np.float64) - history_len - g, (n, history_len)).copy()
+
+
+def predict_gap_conditioned(predictor, hist, steps):
+    """{g: (N, 4) cxcywh} for g in 0..steps-1 from a predict(hist, dt, valid) model."""
+    n, hl = hist.shape[:2]
+    valid = np.ones((n, hl), bool)
+    return {g: np.asarray(predictor.predict(hist.copy(), gap_conditioned_offsets(n, g, hl), valid), np.float64)
+            for g in range(steps)}
+
+
+def is_gap_conditioned_checkpoint(path):
+    import torch
+    ck = torch.load(path, map_location="cpu", weights_only=False)
+    return isinstance(ck, dict) and {"cfg", "stats", "state"} <= set(ck)
 
 
 def predict_rollout(predictor, hist, steps):
@@ -452,6 +479,23 @@ def main(argv=None):
     if models:
         from .predictor import GRUBoxPredictor
     for name, path in models:
+        if is_gap_conditioned_checkpoint(path):
+            sys.path.insert(0, root)
+            from motion_models import MotionPredictor
+            pr = MotionPredictor.load(path, device=args.device)
+            if pr.K != L:
+                sys.exit("{}: K {} != {}".format(path, pr.K, L))
+            tm = time.time()
+            preds[name + "_gc"] = predict_gap_conditioned(pr, hist_c, S)
+            timing[name + "_gc"] = time.time() - tm
+            learned.append(name + "_gc")
+            with open(path, "rb") as f:
+                sha = hashlib.sha256(f.read()).hexdigest()
+            model_meta[name] = {"path": os.path.abspath(path), "sha256": sha, "format": "motion_models",
+                                "num_params": int(sum(p.numel() for p in pr.model.parameters())),
+                                "model_config": pr.cfg, "direct_gaps": list(range(S)),
+                                "tag": "{} {} (Person B)".format(pr.cfg["arch"], pr.cfg["mode"])}
+            continue
         pr = GRUBoxPredictor.from_checkpoint(path, device=args.device)
         if pr.history_len != L:
             sys.exit("{}: history_len {} != {}".format(path, pr.history_len, L))
@@ -568,6 +612,11 @@ def write_report(path, S, rows, paired, G):
           "Gap g = missed frames; target = GT at a+g+1 (horizon g+1). Same anchors at every gap. "
           "`-` = method not defined at that gap (direct queries outside the checkpoint's support).", ""]
     for name, m in S["models"].items():
+        if m.get("format") == "motion_models":
+            c = m["model_config"]
+            L_.append("- `{}`: {} ({}, gap-conditioned: noise {}, occ_p {}, seed {}), every gap".format(
+                name, os.path.relpath(m["path"]), m["tag"], c.get("noise"), c.get("occ_p"), c.get("seed")))
+            continue
         L_.append("- `{}`: {} ({}, tag `{}`, epoch {}), direct gaps {}".format(
             name, os.path.relpath(m["path"]), m["training_mode"], m["tag"], m["weights_epoch"], m["direct_gaps"]))
     L_.append("")

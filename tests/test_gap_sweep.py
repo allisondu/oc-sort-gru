@@ -216,3 +216,58 @@ def test_end_to_end_and_no_leakage(tmp_path):
     with open(os.path.join(out1, "summary.json")) as f:
         js = json.load(f)
     assert js["methods"] == ["last_obs", "const_vel", "const_vel3", "kalman_win", "kalman_track"]
+
+
+# ----------------------------------------------------------------------------- gap-conditioned models (Person B)
+
+def _hist_batch(n=6, a=12, G=8, seed=0):
+    fr = [_track(40, acc=(0.3 * k, -0.2), wobble=2.0, seed=seed + k) for k in range(n)]
+    full = np.array([[f[a - 9 + j] for j in range(10 + G + 1)] for f in fr])
+    return xyxy_to_cxcywh(full)
+
+
+def test_gap_conditioned_offsets_match_person_b_sampler():
+    from motion_models import data as mdata
+    full = _hist_batch(n=1)[0]                                    # (19, 4): frames a-9 .. a+9
+    bank = mdata.TrackBank([full])
+    for g in range(8):
+        tgt = np.array([9 + g + 1])                               # target frame a+g+1
+        hist, dt, valid, _, _ = mdata.sample_histories(bank, tgt, np.array([g + 1]), 10)
+        np.testing.assert_array_equal(dt, gs.gap_conditioned_offsets(1, g))
+        np.testing.assert_allclose(hist[0], full[:10])
+        assert valid.all()
+
+
+def test_gap_conditioned_cv_and_kf_agree_with_sweep_baselines():
+    from motion_models.baselines import ConstantVelocity, OCSortKF
+    full = _hist_batch()
+    hist, G = full[:, :10], 8
+    p_cv, _ = gs.extrapolate_const_vel(hist, np.arange(1, G + 2), 1)
+    got = gs.predict_gap_conditioned(ConstantVelocity(), hist, G + 1)
+    for g in range(G + 1):
+        np.testing.assert_allclose(got[g], p_cv[:, g], atol=1e-9)
+    # Person B's batched KF and this sweep's kalman_win are independent ports of the same tracker
+    pk = xyxy_to_cxcywh(gs.kf_extrapolate(np.array([gs.kf_state_window(h) for h in cxcywh_to_xyxy(hist)]), G + 1))
+    got = gs.predict_gap_conditioned(OCSortKF(), hist, G + 1)
+    for g in range(G + 1):
+        np.testing.assert_allclose(got[g], pk[:, g], rtol=1e-6, atol=1e-4)
+
+
+def test_gap_conditioned_checkpoint_end_to_end(tmp_path):
+    import torch
+    from motion_models import MotionPredictor, data as mdata, nets
+    cfg = {"arch": "mlp", "mode": "box", "K": 10, "hidden": 16, "seed": 0}
+    torch.manual_seed(0)
+    model = nets.build("mlp", 10, mdata.n_features("box"), mdata.n_outputs("box"), 16)
+    stats = {"mu_x": np.zeros(6), "sd_x": np.ones(6), "mu_y": np.zeros(4), "sd_y": np.ones(4)}
+    ck = str(tmp_path / "mlp.pt")
+    MotionPredictor(model, cfg, stats).save(ck)
+    assert gs.is_gap_conditioned_checkpoint(ck)
+    d = _write_seq(str(tmp_path / "a"), "seq", {1: _track(60, wobble=2.0), 2: _track(60, v=(-2, 1), seed=3)})
+    s = gs.main(["--seq_dirs", d, "--out_dir", str(tmp_path / "o"), "--max_gap", "5", "--bootstrap", "20",
+                 "--model", "mlp=" + ck])
+    assert s["learned_methods"] == ["mlp_gc"]
+    assert s["models"]["mlp"]["direct_gaps"] == list(range(6))
+    with open(os.path.join(str(tmp_path / "o"), "curves.csv")) as f:
+        gaps = {int(r["gap"]) for r in __import__("csv").DictReader(f) if r["method"] == "mlp_gc"}
+    assert gaps == set(range(6))

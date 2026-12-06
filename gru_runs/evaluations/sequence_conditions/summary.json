@@ -1,0 +1,58 @@
+{
+  "baseline": "eval_baseline_ocsort",
+  "runs": {
+    "k10": [
+      "sweep_partial_k10_s0",
+      "sweep_partial_k10_s1",
+      "sweep_partial_k10_s2",
+      "sweep_partial_k10_s3",
+      "sweep_partial_k10_s4"
+    ],
+    "noise": [
+      "seed_noise_s0",
+      "seed_noise_s1",
+      "seed_noise_s2",
+      "seed_noise_s3",
+      "seed_noise_s4"
+    ]
+  },
+  "sequences": 25,
+  "spearman": {
+    "k10": {
+      "accel": {
+        "rho": -0.12615384615384617,
+        "p_perm": 0.5375462453754625
+      },
+      "overlap": {
+        "rho": -0.30000000000000004,
+        "p_perm": 0.14588541145885411
+      },
+      "density": {
+        "rho": -0.19692307692307692,
+        "p_perm": 0.3418658134186581
+      }
+    },
+    "noise": {
+      "accel": {
+        "rho": -0.15538461538461537,
+        "p_perm": 0.4540545945405459
+      },
+      "overlap": {
+        "rho": -0.16153846153846155,
+        "p_perm": 0.43665633436656337
+      },
+      "density": {
+        "rho": -0.02923076923076923,
+        "p_perm": 0.8864113588641136
+      }
+    }
+  },
+  "mean_dHOTA": {
+    "k10": 0.4535878400536147,
+    "noise": 0.12893848887276418
+  },
+  "sequences_better": {
+    "k10": 15,
+    "noise": 11
+  }
+}

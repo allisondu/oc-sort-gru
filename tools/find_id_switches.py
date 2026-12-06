@@ -307,7 +307,7 @@ def draw_example(ev, runs, gt, gtt, img_root, path, names):
     mx, my = 0.35 * (x2 - x1) + 20, 0.2 * (y2 - y1) + 20
     crop = (x1 - mx, y1 - my, x2 + mx, y2 + my)
 
-    fig, axes = plt.subplots(2, len(frames), figsize=(2.6 * len(frames), 6.2), squeeze=False)
+    fig, axes = plt.subplots(2, len(frames), figsize=(2.6 * len(frames), 6.8), squeeze=False)
     for r, (name, (trk, matches)) in enumerate(zip(names, runs)):
         before = tracks_on(matches, g, t0, -1)
         after = tracks_on(matches, g, f, +1)
@@ -354,6 +354,7 @@ def draw_example(ev, runs, gt, gtt, img_root, path, names):
              "at t0, orange = track on the person at the switch" + ("" if img_root else "  (no images: blank canvas)"),
              fontsize=7.5, color="#666666")
     fig.tight_layout(rect=(0, 0.02, 1, 0.95))
+    fig.subplots_adjust(hspace=0.32)
     fig.savefig(path, dpi=130, facecolor="white")
     plt.close(fig)
 

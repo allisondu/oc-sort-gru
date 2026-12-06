@@ -12,8 +12,9 @@ Writes into the sweep dir:
                              the tracker actually queries the GRU)
 
 Colour = model (fixed categorical order, learned models first); line style =
-variant: solid = autoregressive rollout or baseline, markers only = direct query
-(defined only on the checkpoint's supported gaps). last_obs is a grey dashed
+variant: solid = autoregressive rollout, gap-conditioned model or baseline,
+markers only = direct query (defined only on the checkpoint's supported gaps).
+last_obs is a grey dashed
 reference. x = gap on a log scale of the horizon (gap + 1).
 """
 import argparse
@@ -58,8 +59,10 @@ def style_map(summary, methods):
         if m == "last_obs":
             styles[m] = dict(color=REF_GREY, ls="--", lw=1.5, marker=None, label="last observation")
             continue
-        base = next((n for n in models if m in (n + "_direct", n + "_ar")), m)
-        if m.endswith("_direct") and base in models:
+        base = next((n for n in models if m in (n + "_direct", n + "_ar", n + "_gc")), m)
+        if m.endswith("_gc") and base in models:
+            styles[m] = dict(color=colour[base], ls="-", lw=2, marker=None, label=base + " (gap-conditioned)")
+        elif m.endswith("_direct") and base in models:
             styles[m] = dict(color=colour[base], ls="none", lw=0, marker="o", ms=8, mec="white", mew=1.5,
                              zorder=5, label=m + " (direct)")
         elif m.endswith("_ar") and base in models:

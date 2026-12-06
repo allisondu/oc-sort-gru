@@ -52,15 +52,10 @@ The tool replays TrackEval's CLEAR matching (`trackeval/metrics/clear.py`):
 Per-sequence ΔHOTA comes from Allison's `tools/compare_tracking_runs.py`. This tool adds
 the switch-level "why", with figures.
 
-## Smoke test (simulated, not a result)
+## Results
 
-The tool has not been run on real detections yet. As a check, detections were simulated
-from the holdout ground truth: training-style jitter, 5% random misses, and 70% misses
-for people standing behind someone they overlap. OC-SORT and OC-SORT+GRU (a stand-in
-noise-trained checkpoint) were run on them:
+Real DanceTrack val results are in [PERSON_C_RESULTS.md](PERSON_C_RESULTS.md):
+- baseline vs the GRU runs, with all seeds and controls;
+- per-sequence ΔHOTA against scene conditions (`tools/sequence_conditions.py`).
 
-- ID switches: 165 vs 156.
-- 25 switches fixed and 16 introduced by the GRU tracker.
-- Switch rate rises from near-linear to high-acceleration motion for both trackers.
-
-These are not DanceTrack val numbers.
+On all 19 tracker runs, the switch counts equal TrackEval's IDSW in every sequence.

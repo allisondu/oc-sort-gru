@@ -92,7 +92,23 @@ Each output dir holds:
 
 A full sweep with no subsampling (29,688 anchors) takes about 30 s on CPU.
 
-## Results (official checkpoints)
+## Results on DanceTrack val, all models
+
+The comparison that includes Mubashir's MLP and GRU runs on DanceTrack val (25 sequences,
+185,129 anchors), because his models trained on all 40 train sequences, holdout included.
+See [PERSON_C_RESULTS.md](PERSON_C_RESULTS.md).
+
+```
+python -m gru_motion.eval_gap_sweep --seq_dirs datasets/dancetrack/val/dancetrack* \
+    --model gru_noise=gru_runs/noise_augmented/standard_v1_seed0_a40/best.pt \
+    --model mlpB=ckpts/motion/mlp_occnoise_s0.pt ... --out_dir gru_runs/evaluations/gap_sweep_val_noisy \
+    --history_noise jitter_v1
+```
+
+Gap-conditioned checkpoints (`motion_models.MotionPredictor`) are detected automatically
+and reported as `<name>_gc`.
+
+## Results on the holdout (Allison's checkpoints)
 
 The three checkpoints in `gru_runs/MODELS.md` (SHA-256 verified):
 - `gru_std`: standard;
