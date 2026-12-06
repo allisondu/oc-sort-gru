@@ -74,6 +74,7 @@ loads works as `--model NAME=PATH`. A different architecture only needs an objec
 ```
 python tools/fetch_dancetrack_gt.py --out datasets_gru/dancetrack_gt
 python -m gru_motion.eval_gap_sweep \
+    --model gru_std=gru_runs/standard_v1/seed0_a40/best.pt \
     --model gru_noise=gru_runs/noise_augmented/standard_v1_seed0_a40/best.pt \
     --model gru_gap=gru_runs/gap_aware/noise_v1_seed0_a40/best.pt \
     --out_dir gru_runs/evaluations/gap_sweep_clean
@@ -90,6 +91,71 @@ Each output dir holds:
 - three PNGs.
 
 A full sweep with no subsampling (29,688 anchors) takes about 30 s on CPU.
+
+## Results (official checkpoints)
+
+The three checkpoints in `gru_runs/MODELS.md` (SHA-256 verified):
+- `gru_std`: standard;
+- `gru_noise`: noise-augmented;
+- `gru_gap`: gap-aware.
+
+All 29,688 anchors (52 identities, 5 holdout sequences). Outputs are in
+`gru_runs/evaluations/gap_sweep_{clean,noisy}/`.
+
+**The noisy-history run is the realistic one**, because the tracker sees detections, not
+ground truth. Below, "KF" means `kalman_win` (OC-SORT's filter fed the same 10 frames).
+
+Mean IoU with the target, noisy history:
+
+| method | g=0 | g=1 | g=3 | g=5 | g=10 | g=30 |
+|---|---|---|---|---|---|---|
+| last observation | 0.847 | 0.781 | 0.684 | 0.619 | 0.522 | 0.360 |
+| KF | 0.798 | 0.733 | 0.626 | 0.544 | 0.399 | 0.164 |
+| gru_std (rollout) | 0.838 | 0.767 | 0.669 | 0.606 | 0.507 | 0.331 |
+| gru_noise (rollout) | **0.868** | **0.807** | **0.715** | **0.651** | **0.549** | **0.369** |
+| gru_gap (direct for g ≤ 3, then rollout) | 0.865 | 0.804 | 0.711 | 0.640 | 0.533 | 0.340 |
+
+High-acceleration history, noisy (the case the project targets):
+
+| method | IoU g=0 | IoU g=3 | IoU g=10 | IoU<0.3 g=3 | IoU<0.3 g=10 |
+|---|---|---|---|---|---|
+| KF | 0.727 | 0.506 | 0.262 | 13.4% | 58.3% |
+| gru_noise (rollout) | 0.830 | 0.633 | 0.458 | 2.1% | 24.5% |
+
+Findings:
+
+1. **Every GRU beats OC-SORT's Kalman filter at every gap from 0 to 30, in all 5
+   sequences, in both the clean and the noisy run.**
+   - gru_noise vs KF, noisy: +0.072 IoU at g=0, +0.089 at g=3, +0.144 at g=10. All 95%
+     sequence-bootstrap CIs exclude 0.
+   - It still holds against `kalman_track` (the full-track state the real tracker holds),
+     clean: gru_std +0.085 at g=0, +0.052 at g=3, +0.049 at g=10, 5/5 sequences.
+2. **The gain is largest for non-linear motion.**
+   - In the high-acceleration tertile at g=3, the fraction of predictions that can no
+     longer re-associate by IoU (IoU < 0.3) falls from 13.4% (KF) to 2.1%.
+   - For near-linear history the gap is smaller: 0.808 vs 0.757 IoU at g=3.
+3. **Noise augmentation is what makes the GRU robust to detector-like input.**
+   - Clean histories: gru_std is the best model (0.906 at g=0).
+   - Noisy histories: gru_std falls to 0.838, *below* repeating the last box (0.847).
+     gru_noise holds 0.868.
+   - This matches the tracking ranking: gru_noise has the best val HOTA, 52.49.
+4. **Gap-aware training buys nothing over rolling out the noise-augmented GRU.**
+   - At g=1–3, the gap-aware model's direct query scores 0.001–0.005 IoU *below* gru_noise
+     rolled out autoregressively, in all 5 sequences (noisy).
+   - Clean, the two are tied (mixed signs, |Δ| ≤ 0.005).
+   - This is consistent with gap-aware tracking HOTA (51.96) being below gru_noise
+     (52.49).
+5. **At long gaps the GRU converges to "stay put", while the KF keeps extrapolating and
+   drifts away.**
+   - Beyond ~10 frames, gru_noise is only slightly above the last observation (0.369 vs
+     0.360 at g=30).
+   - The KF falls far below it (0.164 at g=30). It is below the last observation even at
+     g=0 (0.812 vs 0.886 clean), which reproduces the "KF worse than CV" puzzle (Person B).
+6. **Suggested tracker experiment (Person A).**
+   - `OCSortGRU` currently falls back to the KF whenever the trailing gap exceeds the
+     checkpoint's support, i.e. at every gap > 0 for gru_noise.
+   - Rolling gru_noise out across the gap instead is better than the KF at every horizon
+     tested here, and needs no retraining.
 
 ## Caveats
 

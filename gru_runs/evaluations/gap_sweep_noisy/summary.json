@@ -1,0 +1,369 @@
+{
+  "created": "2026-12-06T12:59:21",
+  "command": "/Users/nickduggan/miniconda3/envs/ocsort-gru/bin/python -m gru_motion.eval_gap_sweep --model gru_std=gru_runs/standard_v1/seed0_a40/best.pt --model gru_noise=gru_runs/noise_augmented/standard_v1_seed0_a40/best.pt --model gru_gap=gru_runs/gap_aware/noise_v1_seed0_a40/best.pt --out_dir gru_runs/evaluations/gap_sweep_noisy --overwrite --history_noise jitter_v1",
+  "code": {
+    "commit": "269403b179c5a34360c88da6f537f7636d8b6642",
+    "dirty": false,
+    "uncommitted_files": [],
+    "uncommitted_state_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "split": {
+    "path": "/Users/nickduggan/Desktop/umich/542/oc-sort-gru/configs/gru/dancetrack_split_v2.json",
+    "sha256": "e6c9e1d564ffd06d039ebf603b3c7fea840d3d9ce7db900d8de1aab71034e57f",
+    "split_id": "dancetrack-train-gru-holdout-v2"
+  },
+  "sequences": [
+    "dancetrack0027",
+    "dancetrack0055",
+    "dancetrack0066",
+    "dancetrack0082",
+    "dancetrack0098"
+  ],
+  "samples": {
+    "anchors": 29688,
+    "per_sequence": {
+      "dancetrack0027": 2301,
+      "dancetrack0055": 4371,
+      "dancetrack0066": 5810,
+      "dancetrack0082": 10958,
+      "dancetrack0098": 6248
+    },
+    "identities": 52,
+    "max_gap": 30,
+    "anchor_stride": 1,
+    "max_anchors": null,
+    "rule": "GT of one identity at every frame a-9 .. a+max_gap+1; target for gap g = GT at a+g+1"
+  },
+  "history_noise": {
+    "center_x_std": 0.025,
+    "center_y_std": 0.025,
+    "log_w_std": 0.025,
+    "log_h_std": 0.025,
+    "apply_prob": 1.0,
+    "clip_sigma": 3.0,
+    "noise_model": "per-observation iid truncated Gaussian, size-relative (cxcywh)",
+    "noise_model_version": 1,
+    "preset": "jitter_v1",
+    "seed": 542
+  },
+  "models": {
+    "gru_std": {
+      "path": "/Users/nickduggan/Desktop/umich/542/oc-sort-gru/gru_runs/standard_v1/seed0_a40/best.pt",
+      "sha256": "9f062a5d4cbd672260dec15d24dd04c6c83b45945063ac2a0d500dc4687af43c",
+      "num_params": 13892,
+      "model_config": {
+        "hidden_size": 64,
+        "num_layers": 1,
+        "dropout": 0.0
+      },
+      "inference_support": {
+        "history_len": 10,
+        "min_valid_obs": 10,
+        "require_full_history": true,
+        "max_trailing_gap": 0,
+        "prediction_horizons": [
+          1
+        ]
+      },
+      "direct_gaps": [
+        0
+      ],
+      "training_mode": "standard",
+      "tag": "standard v1, split v2, seed 0",
+      "weights_epoch": 28,
+      "training_git_commit": "5fae5e69eda897eceeb78f4b81e4f02293f5f756"
+    },
+    "gru_noise": {
+      "path": "/Users/nickduggan/Desktop/umich/542/oc-sort-gru/gru_runs/noise_augmented/standard_v1_seed0_a40/best.pt",
+      "sha256": "af0ae943fc47f97e32f0d702b48e5518cc098dff27afcf2f3a3b5d75b99bb628",
+      "num_params": 13892,
+      "model_config": {
+        "hidden_size": 64,
+        "num_layers": 1,
+        "dropout": 0.0
+      },
+      "inference_support": {
+        "history_len": 10,
+        "min_valid_obs": 10,
+        "require_full_history": true,
+        "max_trailing_gap": 0,
+        "prediction_horizons": [
+          1
+        ]
+      },
+      "direct_gaps": [
+        0
+      ],
+      "training_mode": "standard",
+      "tag": "noise-augmented v1 (jitter_v1), standard mode, split v2, seed 0",
+      "weights_epoch": 28,
+      "training_git_commit": "82beddaab79399501f4509567e77c6d8553448ec"
+    },
+    "gru_gap": {
+      "path": "/Users/nickduggan/Desktop/umich/542/oc-sort-gru/gru_runs/gap_aware/noise_v1_seed0_a40/best.pt",
+      "sha256": "522e96232863b4fdb72ccf6cf847ca9c35930d3bed76e93fce6644c77009037e",
+      "num_params": 13892,
+      "model_config": {
+        "hidden_size": 64,
+        "num_layers": 1,
+        "dropout": 0.0
+      },
+      "inference_support": {
+        "history_len": 10,
+        "min_valid_obs": 7,
+        "require_full_history": false,
+        "max_trailing_gap": 3,
+        "prediction_horizons": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "require_full_prefix": true
+      },
+      "direct_gaps": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "training_mode": "gap_aware",
+      "tag": "gap-aware v1 (gaps 0-3) + jitter_v1, split v2, seed 0",
+      "weights_epoch": 28,
+      "training_git_commit": "eeb52cf93e6649499d60b45b6ea2be6a0e5ba025"
+    }
+  },
+  "methods": [
+    "last_obs",
+    "const_vel",
+    "const_vel3",
+    "kalman_win",
+    "gru_std_direct",
+    "gru_std_ar",
+    "gru_noise_direct",
+    "gru_noise_ar",
+    "gru_gap_direct",
+    "gru_gap_ar"
+  ],
+  "learned_methods": [
+    "gru_std_direct",
+    "gru_std_ar",
+    "gru_noise_direct",
+    "gru_noise_ar",
+    "gru_gap_direct",
+    "gru_gap_ar"
+  ],
+  "category_cut_points": {
+    "motion_hist": [
+      0.016050102984226038,
+      0.029376320677859433
+    ],
+    "motion_gap_by_gap": {
+      "0": [
+        0.011143528717885568,
+        0.02710523708715754
+      ],
+      "1": [
+        0.01310809616865094,
+        0.02819802906967846
+      ],
+      "2": [
+        0.014094125829319439,
+        0.02874138915864486
+      ],
+      "3": [
+        0.014700393339973493,
+        0.029099536914597615
+      ],
+      "4": [
+        0.015184465649124845,
+        0.029212452218533767
+      ],
+      "5": [
+        0.015526493683341459,
+        0.029298383613383307
+      ],
+      "6": [
+        0.015853337668355703,
+        0.029367246214312557
+      ],
+      "7": [
+        0.01611757742517768,
+        0.0294954110890745
+      ],
+      "8": [
+        0.016334015352804116,
+        0.02947232680949175
+      ],
+      "9": [
+        0.016554541764273317,
+        0.029612049376437237
+      ],
+      "10": [
+        0.0167225869971799,
+        0.029640170377247182
+      ],
+      "11": [
+        0.01684921242169188,
+        0.029746688899385657
+      ],
+      "12": [
+        0.016967346443131172,
+        0.029754573539826416
+      ],
+      "13": [
+        0.01708332193493058,
+        0.02973448222936867
+      ],
+      "14": [
+        0.0172009546937265,
+        0.029769004188772975
+      ],
+      "15": [
+        0.017304633229800873,
+        0.029811421982991727
+      ],
+      "16": [
+        0.01743076764648529,
+        0.029832973872940982
+      ],
+      "17": [
+        0.017535898034596417,
+        0.029901074860934875
+      ],
+      "18": [
+        0.017650820862843652,
+        0.029875282506163642
+      ],
+      "19": [
+        0.017731091549497372,
+        0.030014328623969237
+      ],
+      "20": [
+        0.01781251189996528,
+        0.030058401952197212
+      ],
+      "21": [
+        0.01790717515445591,
+        0.030097750447783782
+      ],
+      "22": [
+        0.017997888025929165,
+        0.030098914443370692
+      ],
+      "23": [
+        0.01808667249736258,
+        0.030117460853984326
+      ],
+      "24": [
+        0.018178467366708632,
+        0.0301663477062853
+      ],
+      "25": [
+        0.018197283602296888,
+        0.030275224902598073
+      ],
+      "26": [
+        0.01825126694422101,
+        0.03031542210539023
+      ],
+      "27": [
+        0.018323148489564494,
+        0.03041362951991134
+      ],
+      "28": [
+        0.018351825035197618,
+        0.030465827012068472
+      ],
+      "29": [
+        0.018415617894454398,
+        0.030519104315127357
+      ],
+      "30": [
+        0.01843664530063992,
+        0.030534812913269992
+      ]
+    }
+  },
+  "notes": {
+    "const_vel_size_floored_frac_by_gap": [
+      0.00027,
+      0.00451,
+      0.01526,
+      0.03143,
+      0.05009,
+      0.07074,
+      0.0897,
+      0.11018,
+      0.13221,
+      0.15656,
+      0.17926,
+      0.20089,
+      0.22363,
+      0.24559,
+      0.26782,
+      0.28924,
+      0.30952,
+      0.3265,
+      0.34438,
+      0.35984,
+      0.37564,
+      0.39086,
+      0.40471,
+      0.41761,
+      0.43162,
+      0.44361,
+      0.45466,
+      0.46558,
+      0.47514,
+      0.48424,
+      0.49353
+    ],
+    "const_vel3_size_floored_frac_by_gap": [
+      7e-05,
+      0.00168,
+      0.00691,
+      0.01684,
+      0.02991,
+      0.04504,
+      0.06141,
+      0.07788,
+      0.09415,
+      0.10964,
+      0.1249,
+      0.13908,
+      0.15306,
+      0.16721,
+      0.18017,
+      0.19264,
+      0.20449,
+      0.21635,
+      0.22851,
+      0.23966,
+      0.24892,
+      0.26041,
+      0.27105,
+      0.27988,
+      0.28928,
+      0.29901,
+      0.30726,
+      0.31629,
+      0.32441,
+      0.33316,
+      0.34172
+    ],
+    "kalman_track": "skipped: whole-track history would be clean while the window history is noisy"
+  },
+  "timing_seconds": {
+    "kalman_win": 8.668990135192871,
+    "kalman_track": 9.5367431640625e-07,
+    "gru_std_direct": 0.2222888469696045,
+    "gru_std_ar": 4.45723295211792,
+    "gru_noise_direct": 0.13710474967956543,
+    "gru_noise_ar": 4.442881107330322,
+    "gru_gap_direct": 0.5919890403747559,
+    "gru_gap_ar": 4.469283819198608
+  },
+  "methods_doc": "\nMulti-step occlusion (gap) sweep: how well does each motion model extrapolate a\ntrack across g consecutive missed detections, g = 0 .. max_gap (default 30)?\nPerson C task: \"does the GRU beat the Kalman filter under occlusion?\"\n\n    python -m gru_motion.eval_gap_sweep         --model gru_noise=gru_runs/noise_augmented/standard_v1_seed0_a40/best.pt         --model gru_gap=gru_runs/gap_aware/noise_v1_seed0_a40/best.pt         --out_dir gru_runs/evaluations/gap_sweep_clean\n    python tools/plot_gap_sweep.py gru_runs/evaluations/gap_sweep_clean\n\nSamples (one fixed set, shared by every gap)\n--------------------------------------------\nAn anchor is (seq, id, a) on a holdout sequence of the split config (never the\nofficial validation split) such that the GT box of that identity exists at\nEVERY frame a-L+1 .. a+max_gap+1 (L = 10). The history is the GT at\na-L+1 .. a. For gap g the target is the GT box at t = a+g+1; frames a+1 .. a+g\nare simulated missed detections and are hidden from every method. So\nhorizon = frames since the last observation = g+1, which equals OC-SORT's\n`time_since_update` when it associates frame t. All gaps are scored on the same\nanchors, so the curves differ only by horizon, not by sample selection.\nAnchors are taken where a % anchor_stride == 0. With --history_noise the\nhistory boxes (not the targets) get the detector-like jitter used in training,\ndrawn once with a fixed seed; every method sees the same noisy history.\n\nMethods (b_k = history box at frame k, cxcywh)\n----------------------------------------------\nlast_obs      pred = b_a for every gap.\nconst_vel     pred = b_a + (g+1) (b_a - b_{a-1}); w, h floored at 1 px.\nconst_vel3    as const_vel with velocity (b_a - b_{a-3}) / 3 (OC-SORT's delta_t = 3).\nkalman_win    OC-SORT's KalmanBoxTracker (unmodified) born at b_{a-9}, then\n              predict/update over b_{a-8} .. b_a: the same 10 frames the GRU\n              gets. Across the gap OC-SORT calls predict() every frame and\n              update(None), which leaves the state unchanged, so the\n              prediction for a+k is k guarded steps x <- F x (the guard zeroes\n              the scale velocity when it would make the area <= 0). Verified\n              against the real tracker object in tests/test_gap_sweep.py.\nkalman_track  the same filter run along the identity's whole GT track up to a\n              (update(None) on unannotated frames, deleted after > 30 misses and\n              re-born), i.e. the state the real tracker would have. Uses more\n              history than the GRU.\n<name>_direct a trained checkpoint queried once per gap with the last g slots\n              of its 10-slot window masked (exactly how OCSortGRU builds the\n              window), only for the gaps its inference_support allows\n              (standard checkpoints: g = 0; gap-aware: g <= max_trailing_gap).\n              In the tracker, larger gaps fall back to the Kalman filter.\n<name>_ar     the same checkpoint rolled out autoregressively: predict a+1 from\n              the full window, append the prediction as if observed, slide,\n              repeat. Defined for every gap; this is the GRU's multi-step\n              extrapolation without any Kalman fallback.\n\nAny checkpoint that gru_motion.predictor.GRUBoxPredictor can load works as a\n--model (e.g. an MLP checkpoint, once it shares that predictor interface).\n\nMetrics per (method, gap): IoU with the target (mean, median), fraction with\nIoU < 0.3 (OC-SORT's association threshold), centre error / target height,\nand the fraction whose prediction overlaps ANOTHER GT person in frame t more\nthan its own target (an ID-switch risk). Invalid boxes (none expected) score\nIoU 0 and are counted.\n\nGroupings\n---------\nall            every anchor.\nsequence       per holdout sequence (the five sequences are the independent\n               units; windows overlap heavily).\nmotion_hist    history only (no future frames): mean constant-velocity\n               residual |c(k) - (2c(k-1) - c(k-2))| / h(k), k = a-7 .. a,\n               split into tertiles over anchors: near_linear / mid / high_accel.\n               Same label for an anchor at every gap.\nmotion_gap     DIAGNOSTIC, uses the hidden GT: mean acceleration\n               |c(k+1) - 2c(k) + c(k-1)| / h(a) for k = a .. a+g, i.e. how\n               non-linear the motion actually was during the occlusion.\n               Tertile cut points are computed separately for each gap.\n",
+  "runtime_seconds": 34.384698152542114
+}
