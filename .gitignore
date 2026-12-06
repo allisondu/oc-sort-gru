@@ -157,3 +157,6 @@ baseline_results/det_cache_smoke_*/
 .DS_Store
 /datasets_gru
 /gru_runs
+dancetrack_gt/
+ckpts/
+results/
