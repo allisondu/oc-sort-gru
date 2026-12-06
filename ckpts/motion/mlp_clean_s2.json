@@ -1,0 +1,14 @@
+{
+  "arch": "mlp",
+  "mode": "box",
+  "K": 10,
+  "hidden": null,
+  "seed": 2,
+  "occ_p": 0.0,
+  "max_gap": 30,
+  "drop_p": 0.0,
+  "trunc_p": 0.0,
+  "min_obs": 2,
+  "noise": 0.0,
+  "epochs": 10
+}
