@@ -1,0 +1,75 @@
+{
+  "checkpoint": "522e96232863b4fdb72ccf6cf847ca9c35930d3bed76e93fce6644c77009037e",
+  "weights_epoch": 28,
+  "metrics": {
+    "clean": {
+      "0": {
+        "n": 34048,
+        "horizon": 1,
+        "iou_mean": 0.8848830525751769,
+        "iou_median": 0.9058837156951811,
+        "center_norm_mean": 0.028337672058410805,
+        "last_obs_iou_mean": 0.8823679168053034
+      },
+      "1": {
+        "n": 34048,
+        "horizon": 2,
+        "iou_mean": 0.819771113625545,
+        "iou_median": 0.8436049765868423,
+        "center_norm_mean": 0.04656232820928397,
+        "last_obs_iou_mean": 0.8024249387114912
+      },
+      "2": {
+        "n": 34048,
+        "horizon": 3,
+        "iou_mean": 0.7661846276103139,
+        "iou_median": 0.7891273891455348,
+        "center_norm_mean": 0.06440874945764971,
+        "last_obs_iou_mean": 0.7423419654230361
+      },
+      "3": {
+        "n": 34048,
+        "horizon": 4,
+        "iou_mean": 0.7220742997088294,
+        "iou_median": 0.7430569127879265,
+        "center_norm_mean": 0.0809861319701972,
+        "last_obs_iou_mean": 0.6945464045276495
+      }
+    },
+    "noisy": {
+      "0": {
+        "n": 34048,
+        "horizon": 1,
+        "iou_mean": 0.8630658771991917,
+        "iou_median": 0.881851633542088,
+        "center_norm_mean": 0.03467479975361274,
+        "last_obs_iou_mean": 0.8443767190104746
+      },
+      "1": {
+        "n": 34048,
+        "horizon": 2,
+        "iou_mean": 0.8028715594220173,
+        "iou_median": 0.825620753997147,
+        "center_norm_mean": 0.05161725331866659,
+        "last_obs_iou_mean": 0.7762009540076241
+      },
+      "2": {
+        "n": 34048,
+        "horizon": 3,
+        "iou_mean": 0.752604598330896,
+        "iou_median": 0.7759227285836281,
+        "center_norm_mean": 0.06876985775822858,
+        "last_obs_iou_mean": 0.7212577061027976
+      },
+      "3": {
+        "n": 34048,
+        "horizon": 4,
+        "iou_mean": 0.7095326902358233,
+        "iou_median": 0.7310070285271264,
+        "center_norm_mean": 0.08507015443074664,
+        "last_obs_iou_mean": 0.6771938052323611
+      }
+    }
+  },
+  "note": "train-split holdout sequences; sanity metrics, not the controlled offline evaluation"
+}
